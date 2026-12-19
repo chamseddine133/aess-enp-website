@@ -3,21 +3,17 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#00629B" />
   <title>IEEE AESS ENP Student Branch Chapter | Aerospace & Electronic Systems</title>
   <meta name="description" content="Official website of the IEEE Aerospace and Electronic Systems Society (AESS) ENP Student Branch Chapter." />
 
-  <!-- Google Fonts: Plus Jakarta Sans & Inter for smooth UI typography & JetBrains Mono for radar telemetry readouts -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
 
-  <!-- Tailwind CSS via CDN -->
   <script src="https://cdn.tailwindcss.com"></script>
-
-  <!-- Font Awesome for clean UI & social icons -->
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
 
-  <!-- Tailwind Configuration for Aerospace & Radar Palette -->
   <script>
     tailwind.config = {
       theme: {
@@ -28,406 +24,296 @@
             mono: ['JetBrains Mono', 'monospace'],
           },
           colors: {
-            space: {
-              950: '#040812',
-              900: '#081021',
-              850: '#0c172e',
-              800: '#11203d',
-            },
-            radar: {
-              400: '#38bdf8',
-              500: '#0ea5e9',
-              600: '#0284c7',
-              emerald: '#10b981',
-              glow: 'rgba(14, 165, 233, 0.25)',
-            },
+            // IEEE blue palette (primary = #00629B, same as aess.ieee.tn theme colour)
             ieee: {
-              blue: '#00629B',
-              light: '#009CA6',
-            }
+              50:  '#F2F8FC',
+              100: '#E1EEF7',
+              200: '#C4DCEC',
+              300: '#8FBBD8',
+              400: '#4A97C6',
+              500: '#1B7DB5',
+              600: '#00629B',
+              700: '#004F7E',
+              800: '#003B5C',
+              900: '#00263D',
+            },
+            aqua: { DEFAULT: '#009CA6', light: '#E0F4F5' }
           }
         }
       }
     };
   </script>
 
-  <!-- Custom Radar & Aerospace HUD Visual Effects -->
   <style>
-    body {
-      background-color: #040812;
-      color: #e2e8f0;
-      overflow-x: hidden;
-    }
+    body { background-color: #ffffff; color: #334155; overflow-x: hidden; }
 
-    /* Smooth Section Eyebrow Title */
     .section-eyebrow {
       font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
-      font-weight: 600;
-      font-size: 0.925rem;
-      letter-spacing: 0.01em;
-      color: #38bdf8;
+      font-weight: 600; font-size: 0.925rem; letter-spacing: 0.01em; color: #00629B;
     }
 
-    /* Subtle Tactical Grid Overlay */
     .radar-grid-bg {
       background-image:
-        linear-gradient(to right, rgba(14, 165, 233, 0.05) 1px, transparent 1px),
-        linear-gradient(to bottom, rgba(14, 165, 233, 0.05) 1px, transparent 1px);
+        linear-gradient(to right, rgba(0, 98, 155, 0.06) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(0, 98, 155, 0.06) 1px, transparent 1px);
       background-size: 48px 48px;
     }
 
-    /* Radar Target Lock-On Card Hover Effect */
     .hud-card {
       position: relative;
-      background: linear-gradient(145deg, rgba(12, 23, 46, 0.85), rgba(8, 16, 33, 0.95));
-      border: 1px solid rgba(56, 189, 248, 0.16);
+      background: #ffffff;
+      border: 1px solid #D5E4EF;
+      box-shadow: 0 1px 3px rgba(0, 59, 92, 0.06);
       transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
     }
-
     .hud-card:hover {
-      border-color: rgba(56, 189, 248, 0.55);
-      box-shadow: 0 12px 35px -10px rgba(14, 165, 233, 0.28);
+      border-color: #00629B;
+      box-shadow: 0 14px 34px -12px rgba(0, 98, 155, 0.30);
       transform: translateY(-4px);
     }
-
-    /* Corner Reticle Brackets on Hover */
-    .hud-card::before,
-    .hud-card::after {
-      content: '';
-      position: absolute;
-      width: 12px;
-      height: 12px;
-      border-color: #38bdf8;
-      opacity: 0;
-      transition: opacity 0.3s ease, transform 0.3s ease;
-      pointer-events: none;
+    .hud-card::before, .hud-card::after {
+      content: ''; position: absolute; width: 12px; height: 12px; border-color: #00629B;
+      opacity: 0; transition: opacity 0.3s ease, transform 0.3s ease; pointer-events: none;
     }
+    .hud-card::before { top: 8px; left: 8px; border-top: 2px solid #00629B; border-left: 2px solid #00629B; transform: translate(-4px, -4px); }
+    .hud-card::after { bottom: 8px; right: 8px; border-bottom: 2px solid #00629B; border-right: 2px solid #00629B; transform: translate(4px, 4px); }
+    .hud-card:hover::before, .hud-card:hover::after { opacity: 1; transform: translate(0, 0); }
 
-    .hud-card::before {
-      top: 8px;
-      left: 8px;
-      border-top: 2px solid #38bdf8;
-      border-left: 2px solid #38bdf8;
-      transform: translate(-4px, -4px);
-    }
-
-    .hud-card::after {
-      bottom: 8px;
-      right: 8px;
-      border-bottom: 2px solid #38bdf8;
-      border-right: 2px solid #38bdf8;
-      transform: translate(4px, 4px);
-    }
-
-    .hud-card:hover::before,
-    .hud-card:hover::after {
-      opacity: 1;
-      transform: translate(0, 0);
-    }
-
-    /* Pulsing Radar Beacon Dot */
     @keyframes pulseBeacon {
       0%, 100% { transform: scale(1); opacity: 1; }
       50% { transform: scale(1.8); opacity: 0.35; }
     }
-    .beacon-dot {
-      animation: pulseBeacon 2.2s infinite ease-in-out;
-    }
+    .beacon-dot { animation: pulseBeacon 2.2s infinite ease-in-out; }
 
-    /* Interactive Sliced Radar Wheel Styling */
     .wheel-slice {
-      fill: rgba(12, 23, 46, 0.92);
-      stroke: rgba(56, 189, 248, 0.35);
-      stroke-width: 1.5;
-      cursor: pointer;
-      transition: fill 0.3s ease, stroke 0.3s ease, transform 0.3s ease;
-      transform-origin: 170px 170px;
+      fill: #F2F8FC; stroke: #8FBBD8; stroke-width: 1.5; cursor: pointer;
+      transition: fill 0.3s ease, stroke 0.3s ease, transform 0.3s ease; transform-origin: 170px 170px;
+    }
+    .wheel-slice:hover, .wheel-slice.active { fill: #C4DCEC; stroke: #00629B; stroke-width: 2.5; transform: scale(1.03); }
+    .wheel-label { pointer-events: none; fill: #003B5C; font-family: 'Plus Jakarta Sans', sans-serif; font-size: 11px; font-weight: 700; text-anchor: middle; }
+    .wheel-icon { pointer-events: none; font-size: 19px; text-anchor: middle; }
+
+    /* Scroll reveal */
+    .reveal-ready { opacity: 0; }
+    .reveal-ready.in-view {
+      opacity: 1;
+      animation: floatIn 0.9s cubic-bezier(0.16, 1, 0.3, 1) backwards;
+      animation-delay: var(--reveal-delay, 0ms);
+    }
+    @keyframes floatIn {
+      from { opacity: 0; transform: translateY(36px) scale(0.98); }
+      to   { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .reveal-ready { opacity: 1; }
+      .reveal-ready.in-view { animation: none; }
     }
 
-    .wheel-slice:hover,
-    .wheel-slice.active {
-      fill: rgba(0, 98, 155, 0.78);
-      stroke: #38bdf8;
-      stroke-width: 2.5;
-      transform: scale(1.03);
-    }
-
-    .wheel-label {
-      pointer-events: none;
-      fill: #f1f5f9;
-      font-family: 'Plus Jakarta Sans', sans-serif;
-      font-size: 11px;
-      font-weight: 700;
-      text-anchor: middle;
-    }
-
-    .wheel-icon {
-      pointer-events: none;
-      font-size: 19px;
-      text-anchor: middle;
-    }
-
-    /* Custom Scrollbar */
-    ::-webkit-scrollbar {
-      width: 8px;
-    }
-    ::-webkit-scrollbar-track {
-      background: #040812;
-    }
-    ::-webkit-scrollbar-thumb {
-      background: #1e293b;
-      border-radius: 9999px;
-    }
-    ::-webkit-scrollbar-thumb:hover {
-      background: #0ea5e9;
-    }
+    ::-webkit-scrollbar { width: 8px; }
+    ::-webkit-scrollbar-track { background: #F2F8FC; }
+    ::-webkit-scrollbar-thumb { background: #8FBBD8; border-radius: 9999px; }
+    ::-webkit-scrollbar-thumb:hover { background: #00629B; }
   </style>
 </head>
-<body class="font-sans antialiased selection:bg-sky-500/30 selection:text-sky-200">
+<body class="font-sans antialiased selection:bg-ieee-200 selection:text-ieee-900">
 
-  <!-- =====================================================================
-       1. TOP IEEE GLOBAL META BAR (Official IEEE Links)
-  ====================================================================== -->
-  <div class="bg-[#02050c] border-b border-slate-800/80 text-xs text-slate-400">
+  <!-- 1. TOP IEEE GLOBAL META BAR -->
+  <div class="bg-ieee-600 text-xs text-white/85">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-9 flex items-center justify-between">
       <div class="flex items-center space-x-3 sm:space-x-5 overflow-x-auto whitespace-nowrap py-1">
-        <a href="https://www.ieee.org/" target="_blank" rel="noopener noreferrer" class="hover:text-sky-400 transition-colors font-medium">IEEE.org</a>
-        <span class="text-slate-700">|</span>
-        <a href="https://ieeexplore.ieee.org/" target="_blank" rel="noopener noreferrer" class="hover:text-sky-400 transition-colors">IEEE Xplore Digital Library</a>
-        <span class="text-slate-700 hidden sm:inline">|</span>
-        <a href="https://standards.ieee.org/" target="_blank" rel="noopener noreferrer" class="hover:text-sky-400 transition-colors hidden sm:inline">IEEE Standards</a>
-        <span class="text-slate-700 hidden md:inline">|</span>
-        <a href="https://spectrum.ieee.org/" target="_blank" rel="noopener noreferrer" class="hover:text-sky-400 transition-colors hidden md:inline">IEEE Spectrum</a>
-        <span class="text-slate-700 hidden lg:inline">|</span>
-        <a href="https://ieee-aess.org/" target="_blank" rel="noopener noreferrer" class="hover:text-sky-400 transition-colors hidden lg:inline">IEEE AESS Global</a>
-        <span class="text-slate-700 hidden lg:inline">|</span>
-        <a href="https://www.ieee-dz.org/" target="_blank" rel="noopener noreferrer" class="hover:text-sky-400 transition-colors hidden lg:inline">IEEE Algeria Section</a>
+        <a href="https://www.ieee.org/" target="_blank" rel="noopener noreferrer" class="hover:text-white transition-colors font-medium">IEEE.org</a>
+        <span class="text-white/30">|</span>
+        <a href="https://ieeexplore.ieee.org/" target="_blank" rel="noopener noreferrer" class="hover:text-white transition-colors">IEEE Xplore Digital Library</a>
+        <span class="text-white/30 hidden sm:inline">|</span>
+        <a href="https://standards.ieee.org/" target="_blank" rel="noopener noreferrer" class="hover:text-white transition-colors hidden sm:inline">IEEE Standards</a>
+        <span class="text-white/30 hidden md:inline">|</span>
+        <a href="https://spectrum.ieee.org/" target="_blank" rel="noopener noreferrer" class="hover:text-white transition-colors hidden md:inline">IEEE Spectrum</a>
+        <span class="text-white/30 hidden lg:inline">|</span>
+        <a href="https://ieee-aess.org/" target="_blank" rel="noopener noreferrer" class="hover:text-white transition-colors hidden lg:inline">IEEE AESS Global</a>
+        <span class="text-white/30 hidden lg:inline">|</span>
+        <!-- TODO: Replace with your IEEE Algeria Section official page once confirmed -->
+        <a href="https://ieeer8.org/" target="_blank" rel="noopener noreferrer" class="hover:text-white transition-colors hidden lg:inline">IEEE Region 8</a>
       </div>
-      <div class="hidden sm:flex items-center space-x-2 font-mono text-[11px] text-sky-400/90">
-        <span class="w-2 h-2 rounded-full bg-emerald-400 beacon-dot"></span>
+      <div class="hidden sm:flex items-center space-x-2 font-mono text-[11px] text-white/90">
+        <span class="w-2 h-2 rounded-full bg-emerald-300 beacon-dot"></span>
         <span>R8 · ENP Student Branch Chapter</span>
       </div>
     </div>
   </div>
 
-  <!-- =====================================================================
-       2. MAIN STICKY NAVIGATION BAR
-  ====================================================================== -->
-  <header class="sticky top-0 z-50 bg-space-950/85 backdrop-blur-xl border-b border-sky-500/15">
+  <!-- 2. MAIN STICKY NAVIGATION BAR -->
+  <header class="sticky top-0 z-50 bg-white/90 backdrop-blur-xl border-b border-ieee-200">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="flex items-center justify-between h-16 sm:h-20">
-        <!-- Brand Logo & Chapter Name -->
         <a href="#top" class="flex items-center space-x-3.5 group">
-          <div class="px-2.5 py-1.5 rounded-xl bg-white/95 border border-sky-400/30 flex items-center justify-center shadow-lg shadow-sky-500/15 group-hover:border-sky-400/70 transition-all shrink-0">
-            <img
-              src="aess_logo_2011_no-text_COLOR_300dpi_registered.png"
-              alt="IEEE AESS Official Logo"
-              class="h-8 sm:h-9 w-auto object-contain"
-              onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
-            />
-            <!-- Fallback emblem if image file is moved -->
-            <span class="hidden items-center font-display font-extrabold text-ieee-blue text-sm tracking-tight">AESS</span>
+          <div class="px-2.5 py-1.5 rounded-xl bg-white border border-ieee-200 flex items-center justify-center shadow-sm group-hover:border-ieee-600 transition-all shrink-0">
+            <img src="aess_logo_2011_no-text_COLOR_300dpi_registered.png" alt="IEEE AESS Official Logo" class="h-8 sm:h-9 w-auto object-contain"
+                 onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
+            <span class="hidden items-center font-display font-extrabold text-ieee-600 text-sm tracking-tight">AESS</span>
           </div>
           <div class="flex flex-col leading-tight">
-            <span class="font-display font-extrabold text-white tracking-tight text-base sm:text-lg">IEEE AESS</span>
-            <span class="text-xs sm:text-[13px] font-medium text-sky-300/90 mt-0.5">ENP Student Branch Chapter</span>
+            <span class="font-display font-extrabold text-ieee-800 tracking-tight text-base sm:text-lg">IEEE AESS</span>
+            <span class="text-xs sm:text-[13px] font-medium text-ieee-600 mt-0.5">ENP Student Branch Chapter</span>
           </div>
         </a>
 
-        <!-- Desktop Navigation Links -->
-        <nav class="hidden lg:flex items-center space-x-7 text-sm font-medium text-slate-300">
-          <a href="#about" class="hover:text-sky-400 transition-colors">About</a>
-          <a href="#activities" class="hover:text-sky-400 transition-colors">Activities</a>
-          <a href="#committee" class="hover:text-sky-400 transition-colors">Committee</a>
-          <a href="#announcements" class="hover:text-sky-400 transition-colors">News & CanSat</a>
-          <a href="#membership" class="hover:text-sky-400 transition-colors">Membership</a>
-          <a href="#resources" class="hover:text-sky-400 transition-colors">Resources</a>
+        <nav class="hidden lg:flex items-center space-x-7 text-sm font-medium text-slate-600">
+          <a href="#about" class="hover:text-ieee-600 transition-colors">About</a>
+          <a href="#activities" class="hover:text-ieee-600 transition-colors">Activities</a>
+          <a href="#workshops" class="hover:text-ieee-600 transition-colors">Workshops</a>
+          <a href="#committee" class="hover:text-ieee-600 transition-colors">Committee</a>
+          <a href="#announcements" class="hover:text-ieee-600 transition-colors">News & CanSat</a>
+          <a href="#membership" class="hover:text-ieee-600 transition-colors">Membership</a>
+          <a href="#resources" class="hover:text-ieee-600 transition-colors">Resources</a>
         </nav>
 
-        <!-- Action Buttons & Mobile Menu Toggle -->
         <div class="flex items-center space-x-3">
-          <a href="https://www.ieee.org/membership-catalog/productdetail/showProductDetailPage.html?product=MEMAES010"
-             target="_blank" rel="noopener noreferrer"
-             class="inline-flex items-center space-x-2 px-4 py-2.5 rounded-xl bg-gradient-to-r from-sky-500 to-blue-600 hover:from-sky-400 hover:to-blue-500 text-white text-xs sm:text-sm font-semibold shadow-lg shadow-sky-500/25 transition-all">
+          <a href="https://www.ieee.org/membership/join/index.html" target="_blank" rel="noopener noreferrer"
+             class="inline-flex items-center space-x-2 px-4 py-2.5 rounded-xl bg-ieee-600 hover:bg-ieee-700 text-white text-xs sm:text-sm font-semibold shadow-md shadow-ieee-600/25 transition-all">
             <span>Join IEEE AESS</span>
             <i class="fa-solid fa-arrow-right text-[11px]"></i>
           </a>
-
-          <!-- Mobile Hamburger Button -->
           <button id="mobile-menu-btn" type="button" aria-label="Toggle Menu"
-                  class="lg:hidden p-2.5 rounded-xl bg-slate-900 border border-slate-800 text-slate-300 hover:text-white hover:border-sky-500/40 transition-colors">
+                  class="lg:hidden p-2.5 rounded-xl bg-white border border-ieee-200 text-ieee-700 hover:text-ieee-600 hover:border-ieee-600 transition-colors">
             <i class="fa-solid fa-bars text-base"></i>
           </button>
         </div>
       </div>
     </div>
 
-    <!-- Mobile Dropdown Menu -->
-    <div id="mobile-menu" class="hidden lg:hidden bg-space-900/95 border-b border-slate-800 px-4 pt-3 pb-5 space-y-2">
-      <a href="#about" class="mobile-nav-link block px-3 py-2.5 rounded-lg text-sm font-medium text-slate-200 hover:bg-sky-500/10 hover:text-sky-400">Society Introduction</a>
-      <a href="#activities" class="mobile-nav-link block px-3 py-2.5 rounded-lg text-sm font-medium text-slate-200 hover:bg-sky-500/10 hover:text-sky-400">Activities & Conferences</a>
-      <a href="#committee" class="mobile-nav-link block px-3 py-2.5 rounded-lg text-sm font-medium text-slate-200 hover:bg-sky-500/10 hover:text-sky-400">Executive Committee</a>
-      <a href="#announcements" class="mobile-nav-link block px-3 py-2.5 rounded-lg text-sm font-medium text-slate-200 hover:bg-sky-500/10 hover:text-sky-400">Announcements & CanSat Team</a>
-      <a href="#membership" class="mobile-nav-link block px-3 py-2.5 rounded-lg text-sm font-medium text-slate-200 hover:bg-sky-500/10 hover:text-sky-400">IEEE AESS Membership</a>
-      <a href="#resources" class="mobile-nav-link block px-3 py-2.5 rounded-lg text-sm font-medium text-slate-200 hover:bg-sky-500/10 hover:text-sky-400">Resources & Links</a>
+    <div id="mobile-menu" class="hidden lg:hidden bg-white border-b border-ieee-200 px-4 pt-3 pb-5 space-y-2">
+      <a href="#about" class="mobile-nav-link block px-3 py-2.5 rounded-lg text-sm font-medium text-slate-700 hover:bg-ieee-50 hover:text-ieee-600">Society Introduction</a>
+      <a href="#activities" class="mobile-nav-link block px-3 py-2.5 rounded-lg text-sm font-medium text-slate-700 hover:bg-ieee-50 hover:text-ieee-600">Activities & Conferences</a>
+      <a href="#workshops" class="mobile-nav-link block px-3 py-2.5 rounded-lg text-sm font-medium text-slate-700 hover:bg-ieee-50 hover:text-ieee-600">Online Workshops</a>
+      <a href="#committee" class="mobile-nav-link block px-3 py-2.5 rounded-lg text-sm font-medium text-slate-700 hover:bg-ieee-50 hover:text-ieee-600">Executive Committee</a>
+      <a href="#announcements" class="mobile-nav-link block px-3 py-2.5 rounded-lg text-sm font-medium text-slate-700 hover:bg-ieee-50 hover:text-ieee-600">Announcements & CanSat Team</a>
+      <a href="#membership" class="mobile-nav-link block px-3 py-2.5 rounded-lg text-sm font-medium text-slate-700 hover:bg-ieee-50 hover:text-ieee-600">IEEE AESS Membership</a>
+      <a href="#resources" class="mobile-nav-link block px-3 py-2.5 rounded-lg text-sm font-medium text-slate-700 hover:bg-ieee-50 hover:text-ieee-600">Resources & Links</a>
     </div>
   </header>
 
-  <!-- =====================================================================
-       3. HERO SECTION WITH INTERACTIVE HTML5 RADAR SWEEP
-  ====================================================================== -->
-  <section id="top" class="relative min-h-[82vh] flex flex-col justify-between overflow-hidden radar-grid-bg border-b border-sky-500/15">
-    <!-- Interactive HTML5 Radar Canvas Background -->
-    <canvas id="radarCanvas" class="absolute inset-0 w-full h-full pointer-events-none opacity-80"></canvas>
+  <!-- 3. HERO -->
+  <section id="top" class="relative min-h-[82vh] flex flex-col justify-between overflow-hidden radar-grid-bg bg-gradient-to-b from-ieee-50 to-white border-b border-ieee-200">
+    <canvas id="radarCanvas" class="absolute inset-0 w-full h-full pointer-events-none"></canvas>
+    <div class="absolute inset-0 bg-gradient-to-b from-white/30 via-white/10 to-white pointer-events-none"></div>
 
-    <!-- Radial Vignette Overlay for Text Contrast -->
-    <div class="absolute inset-0 bg-gradient-to-b from-space-950/60 via-space-950/50 to-space-950 pointer-events-none"></div>
-
-    <!-- Top Radar Telemetry Bar -->
     <div class="relative z-10 max-w-7xl mx-auto w-full px-4 sm:px-6 lg:px-8 pt-8">
-      <div class="flex flex-wrap items-center justify-between gap-3 text-[11px] font-mono text-sky-400/80 border-b border-sky-500/15 pb-3">
+      <div class="flex flex-wrap items-center justify-between gap-3 text-[11px] font-mono text-ieee-600 border-b border-ieee-200 pb-3">
         <div class="flex items-center space-x-4">
           <span>IEEE REGION 8 · ENP STUDENT BRANCH CHAPTER</span>
           <span class="hidden sm:inline">COORDS // 36.7222° N, 3.1333° E (EL HARRACH, ALGIERS)</span>
         </div>
         <div class="flex items-center space-x-4">
-          <span id="radarSweepReadout">AZIMUTH: 000°</span>
-          <span class="text-emerald-400">STATUS: OPERATIONAL</span>
+          <span id="radarSweepReadout" class="font-semibold">AZIMUTH: 000°</span>
+          <span class="text-aqua font-semibold">STATUS: OPERATIONAL</span>
         </div>
       </div>
     </div>
 
-    <!-- Center Hero Content -->
     <div class="relative z-10 max-w-7xl mx-auto w-full px-4 sm:px-6 lg:px-8 py-16 sm:py-24 my-auto text-center">
-      <!-- Clean Eyebrow Badge -->
-      <div class="inline-flex items-center space-x-2.5 px-4 py-1.5 rounded-full bg-sky-500/10 border border-sky-400/30 text-sky-300 text-xs sm:text-sm font-medium mb-7 backdrop-blur-md">
-        <i class="fa-solid fa-satellite-dish text-sky-400"></i>
+      <div class="inline-flex items-center space-x-2.5 px-4 py-1.5 rounded-full bg-white/80 border border-ieee-200 text-ieee-600 text-xs sm:text-sm font-medium mb-7 backdrop-blur-md shadow-sm">
+        <i class="fa-solid fa-satellite-dish text-ieee-600"></i>
         <span>IEEE Region 8 • ENP Student Branch Chapter</span>
       </div>
 
-      <!-- Stacked Headline -->
       <h1 class="font-display font-extrabold tracking-tight max-w-4xl mx-auto leading-[1.1]">
-        <span class="block text-4xl sm:text-6xl lg:text-7xl text-white">IEEE AESS</span>
-        <span class="block text-3xl sm:text-5xl lg:text-6xl text-transparent bg-clip-text bg-gradient-to-r from-sky-400 via-cyan-300 to-blue-400 mt-2">
+        <span class="block text-4xl sm:text-6xl lg:text-7xl text-ieee-800">IEEE AESS</span>
+        <span class="block text-3xl sm:text-5xl lg:text-6xl text-transparent bg-clip-text bg-gradient-to-r from-ieee-600 via-ieee-500 to-aqua mt-2">
           ENP Student Branch Chapter
         </span>
       </h1>
 
-      <p class="mt-5 text-sm sm:text-base font-medium uppercase tracking-[0.18em] text-slate-400">
+      <p class="mt-5 text-sm sm:text-base font-medium uppercase tracking-[0.18em] text-slate-500">
         Aerospace and Electronic Systems Society
       </p>
 
-      <!-- Concise Welcome Subtitle -->
-      <p class="mt-5 text-base sm:text-lg text-slate-300 max-w-xl mx-auto leading-relaxed font-normal">
+      <p class="mt-5 text-base sm:text-lg text-slate-600 max-w-xl mx-auto leading-relaxed font-normal">
         Welcome to a community of passionate engineering students and innovators dedicated to aerospace, radar systems, and space exploration.
       </p>
 
-      <!-- Hero CTA Buttons -->
       <div class="mt-9 flex flex-col sm:flex-row items-center justify-center gap-4">
         <a href="#activities"
-           class="w-full sm:w-auto inline-flex items-center justify-center space-x-2.5 px-7 py-3.5 rounded-xl bg-sky-500 hover:bg-sky-400 text-space-950 font-bold text-sm sm:text-base shadow-lg shadow-sky-500/30 transition-all">
-          <i class="fa-solid fa-radar"></i>
+           class="w-full sm:w-auto inline-flex items-center justify-center space-x-2.5 px-7 py-3.5 rounded-xl bg-ieee-600 hover:bg-ieee-700 text-white font-bold text-sm sm:text-base shadow-lg shadow-ieee-600/30 transition-all">
+          <i class="fa-solid fa-tower-broadcast"></i>
           <span>Explore Activities</span>
         </a>
         <a href="#about"
-           class="w-full sm:w-auto inline-flex items-center justify-center space-x-2.5 px-7 py-3.5 rounded-xl bg-space-900/90 hover:bg-space-800 text-white border border-sky-400/30 hover:border-sky-400/70 font-semibold text-sm sm:text-base backdrop-blur-md transition-all">
-          <i class="fa-solid fa-compass text-sky-400"></i>
+           class="w-full sm:w-auto inline-flex items-center justify-center space-x-2.5 px-7 py-3.5 rounded-xl bg-white hover:bg-ieee-50 text-ieee-800 border border-ieee-300 hover:border-ieee-600 font-semibold text-sm sm:text-base transition-all">
+          <i class="fa-solid fa-compass text-ieee-600"></i>
           <span>About Us</span>
         </a>
       </div>
     </div>
   </section>
 
-  <!-- =====================================================================
-       4. SOCIETY INTRODUCTION SECTION (#about)
-  ====================================================================== -->
-  <section id="about" class="py-20 sm:py-28 relative border-b border-slate-800/80">
+  <!-- 4. SOCIETY INTRODUCTION -->
+  <section id="about" class="py-20 sm:py-28 relative bg-white border-b border-ieee-100">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <!-- Section Header -->
       <div class="max-w-3xl mb-14">
-        <div class="section-eyebrow mb-2.5">
-          01 · Society Introduction
-        </div>
-        <h2 class="font-display text-3xl sm:text-4xl font-bold text-white tracking-tight">
+        <div class="section-eyebrow mb-2.5">01 · Society Introduction</div>
+        <h2 class="font-display text-3xl sm:text-4xl font-bold text-ieee-800 tracking-tight">
           Who We Are: IEEE AESS ENP Student Branch Chapter
         </h2>
       </div>
 
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
-        <!-- Left Column: Mission & Scope -->
         <div class="lg:col-span-7 space-y-6">
-          <!-- TODO: Replace or expand the paragraphs below with your detailed chapter introduction -->
-          <p class="text-slate-300 text-base sm:text-lg leading-relaxed">
-            The <strong class="text-white">IEEE Aerospace and Electronic Systems Society (AESS) ENP Student Branch Chapter</strong> is the student technical community dedicated to the organization, design, development, integration, and operation of complex electronic and aerospace systems at École Nationale Polytechnique.
-          </p>
-          <p class="text-slate-400 text-sm sm:text-base leading-relaxed">
-            Operating under the <a href="https://www.ieee-dz.org/" target="_blank" rel="noopener noreferrer" class="text-sky-400 hover:underline">IEEE Algeria Section</a> and <a href="https://ieee-aess.org/" target="_blank" rel="noopener noreferrer" class="text-sky-400 hover:underline">IEEE AESS Global</a>, our chapter bridges academic research and hands-on engineering through high-level international keynotes, radar machine learning competitions, and international student aerospace missions.
+          <p class="text-slate-600 text-base sm:text-lg leading-relaxed">
+            The <strong class="text-ieee-800">IEEE Aerospace and Electronic Systems Society (AESS) ENP Student Branch Chapter</strong> is the student technical community dedicated to the organization, design, development, integration, and operation of complex electronic and aerospace systems at École Nationale Polytechnique.
           </p>
 
-          <!-- Core Technical Domains Grid -->
+
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-3">
-            <div class="p-4 rounded-xl bg-space-900/80 border border-slate-800 flex items-start space-x-3">
-              <div class="w-9 h-9 rounded-lg bg-sky-500/15 text-sky-400 flex items-center justify-center shrink-0 mt-0.5">
-                <i class="fa-solid fa-wave-square"></i>
-              </div>
+            <div class="p-4 rounded-xl bg-ieee-50 border border-ieee-100 flex items-start space-x-3">
+              <div class="w-9 h-9 rounded-lg bg-ieee-600 text-white flex items-center justify-center shrink-0 mt-0.5"><i class="fa-solid fa-wave-square"></i></div>
               <div>
-                <h3 class="text-sm font-semibold text-white">Radar & Sensing Systems</h3>
-                <p class="text-xs text-slate-400 mt-1">Signal processing, target detection, SAR imaging, and cognitive radar ML.</p>
+                <h3 class="text-sm font-semibold text-ieee-800">Radar & Sensing Systems</h3>
+                <p class="text-xs text-slate-500 mt-1">Signal processing, target detection, SAR imaging, and cognitive radar ML.</p>
               </div>
             </div>
-
-            <div class="p-4 rounded-xl bg-space-900/80 border border-slate-800 flex items-start space-x-3">
-              <div class="w-9 h-9 rounded-lg bg-sky-500/15 text-sky-400 flex items-center justify-center shrink-0 mt-0.5">
-                <i class="fa-solid fa-satellite"></i>
-              </div>
+            <div class="p-4 rounded-xl bg-ieee-50 border border-ieee-100 flex items-start space-x-3">
+              <div class="w-9 h-9 rounded-lg bg-ieee-600 text-white flex items-center justify-center shrink-0 mt-0.5"><i class="fa-solid fa-satellite"></i></div>
               <div>
-                <h3 class="text-sm font-semibold text-white">Space & CubeSat/CanSat</h3>
-                <p class="text-xs text-slate-400 mt-1">Orbital mechanics, telemetry links, payload design, and mission operations.</p>
+                <h3 class="text-sm font-semibold text-ieee-800">Space & CubeSat/CanSat</h3>
+                <p class="text-xs text-slate-500 mt-1">Orbital mechanics, telemetry links, payload design, and mission operations.</p>
               </div>
             </div>
-
-            <div class="p-4 rounded-xl bg-space-900/80 border border-slate-800 flex items-start space-x-3">
-              <div class="w-9 h-9 rounded-lg bg-sky-500/15 text-sky-400 flex items-center justify-center shrink-0 mt-0.5">
-                <i class="fa-solid fa-plane-up"></i>
-              </div>
+            <div class="p-4 rounded-xl bg-ieee-50 border border-ieee-100 flex items-start space-x-3">
+              <div class="w-9 h-9 rounded-lg bg-ieee-600 text-white flex items-center justify-center shrink-0 mt-0.5"><i class="fa-solid fa-plane-up"></i></div>
               <div>
-                <h3 class="text-sm font-semibold text-white">Avionics & Navigation</h3>
-                <p class="text-xs text-slate-400 mt-1">GNSS, inertial navigation (INS), sensor fusion, and autonomous flight control.</p>
+                <h3 class="text-sm font-semibold text-ieee-800">Avionics & Navigation</h3>
+                <p class="text-xs text-slate-500 mt-1">GNSS, inertial navigation (INS), sensor fusion, and autonomous flight control.</p>
               </div>
             </div>
-
-            <div class="p-4 rounded-xl bg-space-900/80 border border-slate-800 flex items-start space-x-3">
-              <div class="w-9 h-9 rounded-lg bg-sky-500/15 text-sky-400 flex items-center justify-center shrink-0 mt-0.5">
-                <i class="fa-solid fa-microchip"></i>
-              </div>
+            <div class="p-4 rounded-xl bg-ieee-50 border border-ieee-100 flex items-start space-x-3">
+              <div class="w-9 h-9 rounded-lg bg-ieee-600 text-white flex items-center justify-center shrink-0 mt-0.5"><i class="fa-solid fa-microchip"></i></div>
               <div>
-                <h3 class="text-sm font-semibold text-white">Embedded Electronic Systems</h3>
-                <p class="text-xs text-slate-400 mt-1">Real-time embedded architectures, RF front-ends, and hardware-in-the-loop testing.</p>
+                <h3 class="text-sm font-semibold text-ieee-800">Embedded Electronic Systems</h3>
+                <p class="text-xs text-slate-500 mt-1">Real-time embedded architectures, RF front-ends, and hardware-in-the-loop testing.</p>
               </div>
             </div>
           </div>
         </div>
 
-        <!-- Right Column: Chapter Photo / Visual Placeholder -->
+        <!-- Chapter photo: put commitee.png in the same folder as this file -->
         <div class="lg:col-span-5">
           <div class="hud-card rounded-2xl p-3">
-            <!-- TODO: Replace the placeholder div below with your real chapter group photo:
-                 <img src="assets/chapter-photo.jpg" alt="IEEE AESS ENP Student Branch Chapter" class="w-full h-80 object-cover rounded-xl" /> -->
-            <div class="relative w-full h-72 sm:h-80 rounded-xl bg-gradient-to-br from-space-850 to-space-950 border border-dashed border-sky-400/40 flex flex-col items-center justify-center text-center p-6 overflow-hidden">
-              <div class="w-16 h-16 rounded-full bg-sky-500/10 border border-sky-400/30 flex items-center justify-center text-sky-400 mb-4">
-                <i class="fa-regular fa-image text-2xl"></i>
+            <div class="relative w-full h-72 sm:h-80 rounded-xl overflow-hidden bg-gradient-to-br from-ieee-50 to-ieee-100 border border-ieee-200">
+              <img src="comitee.JPG" alt="IEEE AESS ENP Student Branch Chapter committee"
+                   class="w-full h-full object-cover"
+                   onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
+              <!-- Fallback shown only if commitee.png is missing -->
+              <div class="hidden absolute inset-0 flex-col items-center justify-center text-center p-6 border border-dashed border-ieee-400 rounded-xl">
+                <div class="w-16 h-16 rounded-full bg-white border border-ieee-200 flex items-center justify-center text-ieee-600 mb-4">
+                  <i class="fa-regular fa-image text-2xl"></i>
+                </div>
+                <span class="font-mono text-xs uppercase tracking-wider text-ieee-600 mb-1">[ IMAGE NOT FOUND ]</span>
+                <p class="text-xs text-slate-500 mt-2 max-w-xs">Place <code class="text-ieee-700">commitee.png</code> in the same folder as <code class="text-ieee-700">index.html</code>.</p>
               </div>
-              <span class="font-mono text-xs uppercase tracking-wider text-sky-400 mb-1">[ IMAGE PLACEHOLDER ]</span>
-              <p class="text-sm font-semibold text-white">IEEE AESS ENP Chapter Banner / Team Photo</p>
-              <p class="text-xs text-slate-400 mt-2 max-w-xs">
-                Replace this block in <code class="text-sky-300">index.html</code> with your official chapter photo or launch event picture.
-              </p>
             </div>
-
-            <!-- Telemetry Caption Bar -->
-            <div class="mt-3 px-2 py-1.5 flex items-center justify-between text-[11px] font-mono text-slate-400">
+            <div class="mt-3 px-2 py-1.5 flex items-center justify-between text-[11px] font-mono text-slate-500">
               <span>IEEE AESS ENP SBC</span>
-              <span class="text-sky-400">REGION 8</span>
+              <span class="text-ieee-600">REGION 8</span>
             </div>
           </div>
         </div>
@@ -435,126 +321,87 @@
     </div>
   </section>
 
-  <!-- =====================================================================
-       5. ACTIVITIES SECTION (#activities)
-       - Conference 1: NASA Artemis Project Manager
-       - Conference 2: IEEE AESS President Dr. Braham Himed
-       - Competition: Synapseon Radar ML Datathon
-  ====================================================================== -->
-  <section id="activities" class="py-20 sm:py-28 relative radar-grid-bg border-b border-slate-800/80">
+  <!-- 5. ACTIVITIES -->
+  <section id="activities" class="py-20 sm:py-28 relative radar-grid-bg bg-ieee-50/60 border-b border-ieee-100">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <!-- Section Header -->
       <div class="max-w-3xl mb-14">
-        <div class="section-eyebrow mb-2.5">
-          02 · Chapter Activities
-        </div>
-        <h2 class="font-display text-3xl sm:text-4xl font-bold text-white tracking-tight">
+        <div class="section-eyebrow mb-2.5">02 · Chapter Activities</div>
+        <h2 class="font-display text-3xl sm:text-4xl font-bold text-ieee-800 tracking-tight">
           Conferences & Flagship Competitions
         </h2>
       </div>
 
-      <!-- 3-Column Grid for Conferences & Synapseon Competition -->
       <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
 
-        <!-- ACTIVITY 1: CONFERENCE 1 WITH NASA ARTEMIS PROJECT MANAGER -->
+        <!-- ACTIVITY 1: NASA ARTEMIS -->
         <article class="hud-card rounded-2xl overflow-hidden flex flex-col">
-          <!-- TODO: Replace this placeholder with your NASA Artemis Conference poster or speaker photo -->
-          <div class="relative h-52 bg-gradient-to-br from-blue-950 via-space-900 to-space-950 border-b border-slate-800 flex flex-col items-center justify-center p-5 text-center">
-            <span class="absolute top-3 left-3 px-2.5 py-1 rounded-md bg-sky-500/20 border border-sky-400/30 text-sky-300 font-mono text-[11px] font-semibold">
-              CONFERENCE 01
-            </span>
-            <i class="fa-solid fa-user-astronaut text-3xl text-sky-400 mb-2.5"></i>
-            <span class="font-mono text-[11px] text-sky-400 uppercase">[ SPEAKER / POSTER PLACEHOLDER ]</span>
-            <p class="text-xs text-slate-400 mt-1">Add NASA Artemis Conference Banner</p>
+          <!-- TODO: Replace with the conference poster / speaker photo -->
+          <div class="relative h-52 bg-gradient-to-br from-ieee-100 via-ieee-50 to-white border-b border-ieee-100 flex flex-col items-center justify-center p-5 text-center">
+            <span class="absolute top-3 left-3 z-10 px-2.5 py-1 rounded-md bg-ieee-600 text-white font-mono text-[11px] font-semibold">CONFERENCE 01</span>
+               <img
+                    src="image1.jpg"
+                    alt="NASA Artemis Conference"
+                    class="w-full h-full object-cover"
+                    />
+
           </div>
-
           <div class="p-6 sm:p-7 flex-1 flex flex-col">
-            <div class="flex items-center space-x-2 text-xs font-mono text-sky-400 mb-2">
+            <div class="flex items-center space-x-2 text-xs font-mono text-ieee-600 mb-2">
               <i class="fa-regular fa-calendar"></i>
-              <!-- TODO: Insert actual event date & location -->
-              <span>[ DATE & VENUE PLACEHOLDER ]</span>
+              <span>JUNE 9, 2026 · ENP</span>
             </div>
-
-            <h3 class="text-xl font-bold text-white leading-snug">
-              Keynote with NASA Artemis Project Manager
-            </h3>
-
-            <!-- TODO: Add speaker full name & official NASA title -->
-            <p class="text-xs font-semibold text-sky-300 mt-1.5">
-              Speaker: [ Insert Speaker Name — NASA Artemis Program ]
-            </p>
-
-            <!-- TODO: Replace with full talk abstract and session highlights -->
-            <p class="text-sm text-slate-400 mt-4 leading-relaxed flex-1">
-              [ Detailed Description Placeholder: Add the full abstract of the conference exploring the NASA Artemis lunar exploration architecture, deep-space avionics, mission systems engineering, and Q&A insights for students and researchers. ]
+            <h3 class="text-xl font-bold text-ieee-800 leading-snug">Keynote with NASA Artemis Project Manager</h3>
+            <p class="text-xs font-semibold text-ieee-500 mt-1.5">Speaker: Karim Bouchoucha · Project Manager, NASA Artemis</p>
+            <p class="text-sm text-slate-600 mt-4 leading-relaxed flex-1">
+              Karim Bouchoucha, Project Manager on NASA's Artemis program, shared his personal journey, hands-on experiences, and insights into the world of space exploration. The session gave students a rare inside look at how large-scale lunar missions are planned and delivered, along with advice on building a career in the space sector.
             </p>
           </div>
         </article>
 
-        <!-- ACTIVITY 2: CONFERENCE 2 WITH AESS PRESIDENT BRAHAM HIMED -->
+        <!-- ACTIVITY 2: BRAHAM HIMED -->
         <article class="hud-card rounded-2xl overflow-hidden flex flex-col">
-          <!-- TODO: Replace this placeholder with Dr. Braham Himed's photo or event flyer -->
-          <div class="relative h-52 bg-gradient-to-br from-slate-900 via-space-850 to-space-950 border-b border-slate-800 flex flex-col items-center justify-center p-5 text-center">
-            <span class="absolute top-3 left-3 px-2.5 py-1 rounded-md bg-sky-500/20 border border-sky-400/30 text-sky-300 font-mono text-[11px] font-semibold">
-              CONFERENCE 02
-            </span>
-            <i class="fa-solid fa-satellite-dish text-3xl text-sky-400 mb-2.5"></i>
-            <span class="font-mono text-[11px] text-sky-400 uppercase">[ SPEAKER / POSTER PLACEHOLDER ]</span>
-            <p class="text-xs text-slate-400 mt-1">Add Dr. Braham Himed Conference Banner</p>
+          <!-- TODO: Replace with Dr. Himed's photo / event flyer -->
+          <div class="relative h-52 bg-gradient-to-br from-ieee-100 via-ieee-50 to-white border-b border-ieee-100 flex flex-col items-center justify-center p-5 text-center">
+            <span class="absolute top-3 left-3 z-10 px-2.5 py-1 rounded-md bg-ieee-600 text-white font-mono text-[11px] font-semibold">CONFERENCE 02</span>
+                <img
+                    src=".png"
+                    alt="NASA Artemis Conference"
+                    class=" h-full object-cover"
+                    />
           </div>
-
           <div class="p-6 sm:p-7 flex-1 flex flex-col">
-            <div class="flex items-center space-x-2 text-xs font-mono text-sky-400 mb-2">
+            <div class="flex items-center space-x-2 text-xs font-mono text-ieee-600 mb-2">
               <i class="fa-regular fa-calendar"></i>
-              <!-- TODO: Insert actual event date & location -->
-              <span>[ DATE & VENUE PLACEHOLDER ]</span>
+              <span>NOVEMBER 7, 2026 · ENP</span>
             </div>
-
-            <h3 class="text-xl font-bold text-white leading-snug">
-              Distinguished Lecture with IEEE AESS President Dr. Braham Himed
-            </h3>
-
-            <p class="text-xs font-semibold text-sky-300 mt-1.5">
-              Speaker: Dr. Braham Himed · IEEE Fellow & AESS President
-            </p>
-
-            <!-- TODO: Replace with exact talk title and full description -->
-            <p class="text-sm text-slate-400 mt-4 leading-relaxed flex-1">
-              [ Detailed Description Placeholder: Add the official lecture title and summary covering modern radar signal processing, Space-Time Adaptive Processing (STAP), multi-static sensing, and Dr. Braham Himed's inspiring scientific journey from Algeria to leading IEEE AESS globally. ]
+            <h3 class="text-xl font-bold text-ieee-800 leading-snug">Lecture with IEEE AESS President Dr. Braham Himed</h3>
+            <p class="text-xs font-semibold text-ieee-500 mt-1.5">Speaker: Dr. Braham Himed · IEEE Fellow & AESS President</p>
+            <p class="text-sm text-slate-600 mt-4 leading-relaxed flex-1">
+              Hosted at ENP, Dr. Himed delivered a talk on radar system fundamentals and MIMO radar systems, and walked the audience through the latest developments in radar engineering, connecting classical theory with where the field is heading today.
             </p>
           </div>
         </article>
 
-        <!-- ACTIVITY 3: SYNAPSEON COMPETITION — RADAR ML DATATHON -->
-        <article class="hud-card rounded-2xl overflow-hidden flex flex-col border-emerald-500/25">
-          <!-- TODO: Replace this placeholder with your Synapseon Radar ML Datathon poster -->
-          <div class="relative h-52 bg-gradient-to-br from-emerald-950/60 via-space-900 to-space-950 border-b border-slate-800 flex flex-col items-center justify-center p-5 text-center">
-            <span class="absolute top-3 left-3 px-2.5 py-1 rounded-md bg-emerald-500/20 border border-emerald-400/30 text-emerald-300 font-mono text-[11px] font-semibold">
-              COMPETITION · DATATHON
-            </span>
-            <i class="fa-solid fa-brain text-3xl text-emerald-400 mb-2.5"></i>
-            <span class="font-mono text-[11px] text-emerald-400 uppercase">[ SYNAPSEON BANNER PLACEHOLDER ]</span>
-            <p class="text-xs text-slate-400 mt-1">Add Synapseon Radar ML Datathon Poster</p>
+        <!-- ACTIVITY 3: SYNAPSEON -->
+        <article class="hud-card rounded-2xl overflow-hidden flex flex-col border-aqua/40">
+          <!-- TODO: Replace with the Synapseon poster -->
+          <div class="relative h-52 bg-gradient-to-br from-aqua-light via-ieee-50 to-white border-b border-ieee-100 flex flex-col items-center justify-center p-5 text-center">
+            <span class="absolute top-3 left-3 z-10 px-2.5 py-1 rounded-md bg-aqua text-white font-mono text-[11px] font-semibold">COMPETITION · DATATHON</span>
+                <img
+                    src="synapseon.png"
+                    alt="NASA Artemis Conference"
+                    class=" h-full object-cover"
+                    />
           </div>
-
           <div class="p-6 sm:p-7 flex-1 flex flex-col">
-            <div class="flex items-center space-x-2 text-xs font-mono text-emerald-400 mb-2">
+            <div class="flex items-center space-x-2 text-xs font-mono text-aqua mb-2">
               <i class="fa-solid fa-trophy"></i>
-              <!-- TODO: Insert Synapseon competition dates / status -->
-              <span>[ SYNAPSEON DATES / TIMELINE ]</span>
+              <span>OCT 10 – 17, 2026 · ENP</span>
             </div>
-
-            <h3 class="text-xl font-bold text-white leading-snug">
-              Synapseon Competition: Radar ML Datathon
-            </h3>
-
-            <p class="text-xs font-semibold text-emerald-300 mt-1.5">
-              AI-Driven Radar Target Classification & Signal Intelligence
-            </p>
-
-            <!-- TODO: Replace with dataset challenge details, prizes, and rules -->
-            <p class="text-sm text-slate-400 mt-4 leading-relaxed flex-1">
-              [ Detailed Description Placeholder: Describe the Synapseon Radar Machine Learning Datathon where competing teams build deep learning and signal-processing pipelines to classify radar micro-Doppler signatures, clutter environments, and aerial targets. ]
+            <h3 class="text-xl font-bold text-ieee-800 leading-snug">Synapseon Competition: Radar ML Datathon</h3>
+            <p class="text-xs font-semibold text-aqua mt-1.5">AI-Driven Radar Modulation Classification</p>
+            <p class="text-sm text-slate-600 mt-4 leading-relaxed flex-1">
+              A week-long datathon at ENP where teams built AI models able to classify seven different radar modulation types, even under real-world noise and hardware distortions. Participants worked with real-world data provided by Matthew Ritchie, former Chair of IEEE AESS, who also gave a dedicated training session on radar machine learning.
             </p>
           </div>
         </article>
@@ -563,132 +410,156 @@
     </div>
   </section>
 
-  <!-- =====================================================================
-       6. EXECUTIVE COMMITTEE SECTION (#committee)
-  ====================================================================== -->
-  <section id="committee" class="py-20 sm:py-28 relative border-b border-slate-800/80">
+  <!-- 6. ONLINE WORKSHOPS -->
+  <section id="workshops" class="py-20 sm:py-28 relative bg-white border-b border-ieee-100">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <!-- Section Header -->
       <div class="max-w-3xl mb-14">
-        <div class="section-eyebrow mb-2.5">
-          03 · Executive Committee
-        </div>
-        <h2 class="font-display text-3xl sm:text-4xl font-bold text-white tracking-tight">
-          Chapter Leadership & Officers
+        <div class="section-eyebrow mb-2.5">03 · Online Workshops</div>
+        <h2 class="font-display text-3xl sm:text-4xl font-bold text-ieee-800 tracking-tight">
+          Learn Online: Technical Workshops
         </h2>
-        <p class="mt-3 text-slate-400 text-sm sm:text-base">
+        <p class="mt-3 text-slate-500 text-sm sm:text-base">
+          Hands-on virtual sessions that give members practical skills across radar, design, and remote sensing.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6 sm:gap-8">
+
+        <div class="hud-card rounded-2xl p-6 sm:p-7">
+          <div class="w-12 h-12 rounded-xl bg-ieee-50 border border-ieee-200 text-ieee-600 flex items-center justify-center mb-5">
+            <i class="fa-solid fa-brain text-xl"></i>
+          </div>
+          <span class="inline-block px-2.5 py-1 rounded-md bg-ieee-100 text-ieee-700 font-mono text-[11px] font-semibold mb-3">WORKSHOP 01</span>
+          <h3 class="text-lg font-bold text-ieee-800 leading-snug">Radar Machine Learning Training Session</h3>
+          <p class="text-xs font-semibold text-ieee-500 mt-1.5">Led by Matthew Ritchie</p>
+          <p class="text-sm text-slate-600 mt-3 leading-relaxed">
+            An introduction to applying machine learning to radar data, from signal representation to model training and evaluation.
+          </p>
+        </div>
+
+        <div class="hud-card rounded-2xl p-6 sm:p-7">
+          <div class="w-12 h-12 rounded-xl bg-ieee-50 border border-ieee-200 text-ieee-600 flex items-center justify-center mb-5">
+            <i class="fa-solid fa-cube text-xl"></i>
+          </div>
+          <span class="inline-block px-2.5 py-1 rounded-md bg-ieee-100 text-ieee-700 font-mono text-[11px] font-semibold mb-3">WORKSHOP 02</span>
+          <h3 class="text-lg font-bold text-ieee-800 leading-snug">SolidWorks Workshop</h3>
+          <p class="text-xs font-semibold text-ieee-500 mt-1.5">Led by ENP mechanical engineering students</p>
+          <p class="text-sm text-slate-600 mt-3 leading-relaxed">
+            A practical introduction to 3D modeling and mechanical design, useful for payloads, enclosures, and CanSat structures.
+          </p>
+        </div>
+
+        <div class="hud-card rounded-2xl p-6 sm:p-7">
+          <div class="w-12 h-12 rounded-xl bg-ieee-50 border border-ieee-200 text-ieee-600 flex items-center justify-center mb-5">
+            <i class="fa-solid fa-earth-europe text-xl"></i>
+          </div>
+          <span class="inline-block px-2.5 py-1 rounded-md bg-ieee-100 text-ieee-700 font-mono text-[11px] font-semibold mb-3">WORKSHOP 03</span>
+          <h3 class="text-lg font-bold text-ieee-800 leading-snug">Introduction to Remote Sensing: From Satellite Data to Real-World Applications</h3>
+          <p class="text-xs font-semibold text-ieee-500 mt-1.5">Led by a GIS & geospatial data specialist, ENP alumnus</p>
+          <p class="text-sm text-slate-600 mt-3 leading-relaxed">
+            An overview of how satellite data is acquired, processed, and turned into real-world applications.
+          </p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- 7. EXECUTIVE COMMITTEE -->
+  <section id="committee" class="py-20 sm:py-28 relative radar-grid-bg bg-ieee-50/60 border-b border-ieee-100">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="max-w-3xl mb-14">
+        <div class="section-eyebrow mb-2.5">04 · Executive Committee</div>
+        <h2 class="font-display text-3xl sm:text-4xl font-bold text-ieee-800 tracking-tight">Chapter Leadership & Officers</h2>
+        <p class="mt-3 text-slate-500 text-sm sm:text-base">
           Meet the student officers and project leads advancing aerospace and electronic systems at ENP.
         </p>
       </div>
 
-      <!-- 6-Card Committee Grid (Includes CanSat Project Manager) -->
       <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
 
-        <!-- Committee Member 1: Chair -->
+        <!-- Member 1: Chair -->
         <div class="hud-card rounded-2xl p-6 text-center">
-          <div class="w-24 h-24 mx-auto rounded-full bg-space-800 border-2 border-dashed border-sky-400/50 flex flex-col items-center justify-center text-sky-400 mb-4 overflow-hidden">
-            <!-- TODO: Replace with Chair photo: <img src="assets/chair.jpg" alt="Chair Name" class="w-full h-full object-cover" /> -->
+          <div class="w-24 h-24 mx-auto rounded-full bg-ieee-50 border-2 border-dashed border-ieee-400 flex flex-col items-center justify-center text-ieee-600 mb-4 overflow-hidden">
+            <!-- TODO: <img src="assets/member1.jpg" alt="Member 1" class="w-full h-full object-cover" /> -->
             <i class="fa-solid fa-user text-2xl"></i>
             <span class="font-mono text-[9px] mt-1">[ PHOTO ]</span>
           </div>
-          <span class="inline-block px-3 py-1 rounded-full bg-sky-500/15 text-sky-300 font-mono text-[11px] font-semibold mb-2">
-            CHAIR
-          </span>
-          <h3 class="text-lg font-bold text-white">[ Chair Full Name ]</h3>
-          <p class="text-xs text-slate-400 mt-1">[ Role / Specialty Placeholder ]</p>
-          <div class="mt-4 pt-4 border-t border-slate-800/80 flex items-center justify-center space-x-4 text-slate-400">
-            <a href="#" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" class="hover:text-sky-400 transition-colors"><i class="fa-brands fa-linkedin text-base"></i></a>
-            <a href="mailto:chair@ieee.org" aria-label="Email" class="hover:text-sky-400 transition-colors"><i class="fa-solid fa-envelope text-base"></i></a>
+          <h3 class="text-lg font-bold text-ieee-800">Member 1</h3>
+          <span class="inline-block px-3 py-1 rounded-full bg-ieee-100 text-ieee-700 font-mono text-[11px] font-semibold mt-2">CHAIR</span>
+          <div class="mt-4 pt-4 border-t border-ieee-100 flex items-center justify-center space-x-4 text-slate-400">
+            <!-- TODO: Add LinkedIn URL -->
+            <a href="#" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" class="hover:text-ieee-600 transition-colors"><i class="fa-brands fa-linkedin text-base"></i></a>
           </div>
         </div>
 
-        <!-- Committee Member 2: Vice Chair -->
+        <!-- Member 2: Vice Chair -->
         <div class="hud-card rounded-2xl p-6 text-center">
-          <div class="w-24 h-24 mx-auto rounded-full bg-space-800 border-2 border-dashed border-sky-400/50 flex flex-col items-center justify-center text-sky-400 mb-4 overflow-hidden">
-            <!-- TODO: Replace with Vice Chair photo -->
+          <div class="w-24 h-24 mx-auto rounded-full bg-ieee-50 border-2 border-dashed border-ieee-400 flex flex-col items-center justify-center text-ieee-600 mb-4 overflow-hidden">
             <i class="fa-solid fa-user text-2xl"></i>
             <span class="font-mono text-[9px] mt-1">[ PHOTO ]</span>
           </div>
-          <span class="inline-block px-3 py-1 rounded-full bg-sky-500/15 text-sky-300 font-mono text-[11px] font-semibold mb-2">
-            VICE CHAIR
-          </span>
-          <h3 class="text-lg font-bold text-white">[ Vice Chair Full Name ]</h3>
-          <p class="text-xs text-slate-400 mt-1">[ Role / Specialty Placeholder ]</p>
-          <div class="mt-4 pt-4 border-t border-slate-800/80 flex items-center justify-center space-x-4 text-slate-400">
-            <a href="#" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" class="hover:text-sky-400 transition-colors"><i class="fa-brands fa-linkedin text-base"></i></a>
-            <a href="mailto:vicechair@ieee.org" aria-label="Email" class="hover:text-sky-400 transition-colors"><i class="fa-solid fa-envelope text-base"></i></a>
+          <h3 class="text-lg font-bold text-ieee-800">Member 2</h3>
+          <span class="inline-block px-3 py-1 rounded-full bg-ieee-100 text-ieee-700 font-mono text-[11px] font-semibold mt-2">VICE CHAIR</span>
+          <div class="mt-4 pt-4 border-t border-ieee-100 flex items-center justify-center space-x-4 text-slate-400">
+            <!-- TODO: Add LinkedIn URL -->
+            <a href="#" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" class="hover:text-ieee-600 transition-colors"><i class="fa-brands fa-linkedin text-base"></i></a>
           </div>
         </div>
 
-        <!-- Committee Member 3: Secretary -->
+        <!-- Member 3: Secretary -->
         <div class="hud-card rounded-2xl p-6 text-center">
-          <div class="w-24 h-24 mx-auto rounded-full bg-space-800 border-2 border-dashed border-sky-400/50 flex flex-col items-center justify-center text-sky-400 mb-4 overflow-hidden">
-            <!-- TODO: Replace with Secretary photo -->
+          <div class="w-24 h-24 mx-auto rounded-full bg-ieee-50 border-2 border-dashed border-ieee-400 flex flex-col items-center justify-center text-ieee-600 mb-4 overflow-hidden">
             <i class="fa-solid fa-user text-2xl"></i>
             <span class="font-mono text-[9px] mt-1">[ PHOTO ]</span>
           </div>
-          <span class="inline-block px-3 py-1 rounded-full bg-sky-500/15 text-sky-300 font-mono text-[11px] font-semibold mb-2">
-            SECRETARY
-          </span>
-          <h3 class="text-lg font-bold text-white">[ Secretary Full Name ]</h3>
-          <p class="text-xs text-slate-400 mt-1">[ Role / Specialty Placeholder ]</p>
-          <div class="mt-4 pt-4 border-t border-slate-800/80 flex items-center justify-center space-x-4 text-slate-400">
-            <a href="#" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" class="hover:text-sky-400 transition-colors"><i class="fa-brands fa-linkedin text-base"></i></a>
-            <a href="mailto:secretary@ieee.org" aria-label="Email" class="hover:text-sky-400 transition-colors"><i class="fa-solid fa-envelope text-base"></i></a>
+          <h3 class="text-lg font-bold text-ieee-800">Member 3</h3>
+          <span class="inline-block px-3 py-1 rounded-full bg-ieee-100 text-ieee-700 font-mono text-[11px] font-semibold mt-2">SECRETARY</span>
+          <div class="mt-4 pt-4 border-t border-ieee-100 flex items-center justify-center space-x-4 text-slate-400">
+            <!-- TODO: Add LinkedIn URL -->
+            <a href="#" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" class="hover:text-ieee-600 transition-colors"><i class="fa-brands fa-linkedin text-base"></i></a>
           </div>
         </div>
 
-        <!-- Committee Member 4: Treasurer -->
+        <!-- Member 4: Treasurer -->
         <div class="hud-card rounded-2xl p-6 text-center">
-          <div class="w-24 h-24 mx-auto rounded-full bg-space-800 border-2 border-dashed border-sky-400/50 flex flex-col items-center justify-center text-sky-400 mb-4 overflow-hidden">
-            <!-- TODO: Replace with Treasurer photo -->
+          <div class="w-24 h-24 mx-auto rounded-full bg-ieee-50 border-2 border-dashed border-ieee-400 flex flex-col items-center justify-center text-ieee-600 mb-4 overflow-hidden">
             <i class="fa-solid fa-user text-2xl"></i>
             <span class="font-mono text-[9px] mt-1">[ PHOTO ]</span>
           </div>
-          <span class="inline-block px-3 py-1 rounded-full bg-sky-500/15 text-sky-300 font-mono text-[11px] font-semibold mb-2">
-            TREASURER
-          </span>
-          <h3 class="text-lg font-bold text-white">[ Treasurer Full Name ]</h3>
-          <p class="text-xs text-slate-400 mt-1">[ Role / Specialty Placeholder ]</p>
-          <div class="mt-4 pt-4 border-t border-slate-800/80 flex items-center justify-center space-x-4 text-slate-400">
-            <a href="#" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" class="hover:text-sky-400 transition-colors"><i class="fa-brands fa-linkedin text-base"></i></a>
-            <a href="mailto:treasurer@ieee.org" aria-label="Email" class="hover:text-sky-400 transition-colors"><i class="fa-solid fa-envelope text-base"></i></a>
+          <h3 class="text-lg font-bold text-ieee-800">Member 4</h3>
+          <span class="inline-block px-3 py-1 rounded-full bg-ieee-100 text-ieee-700 font-mono text-[11px] font-semibold mt-2">TREASURER</span>
+          <div class="mt-4 pt-4 border-t border-ieee-100 flex items-center justify-center space-x-4 text-slate-400">
+            <!-- TODO: Add LinkedIn URL -->
+            <a href="#" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" class="hover:text-ieee-600 transition-colors"><i class="fa-brands fa-linkedin text-base"></i></a>
           </div>
         </div>
 
-        <!-- Committee Member 5: CanSat Project Manager -->
-        <div class="hud-card rounded-2xl p-6 text-center border-emerald-500/25">
-          <div class="w-24 h-24 mx-auto rounded-full bg-space-800 border-2 border-dashed border-emerald-400/50 flex flex-col items-center justify-center text-emerald-400 mb-4 overflow-hidden">
-            <!-- TODO: Replace with CanSat Project Manager photo -->
+        <!-- Member 5: CanSat Project Manager -->
+        <div class="hud-card rounded-2xl p-6 text-center border-aqua/40">
+          <div class="w-24 h-24 mx-auto rounded-full bg-aqua-light border-2 border-dashed border-aqua flex flex-col items-center justify-center text-aqua mb-4 overflow-hidden">
             <i class="fa-solid fa-satellite text-2xl"></i>
             <span class="font-mono text-[9px] mt-1">[ PHOTO ]</span>
           </div>
-          <span class="inline-block px-3 py-1 rounded-full bg-emerald-500/15 text-emerald-300 font-mono text-[11px] font-semibold mb-2">
-            CANSAT PROJECT MANAGER
-          </span>
-          <h3 class="text-lg font-bold text-white">[ CanSat Project Manager Name ]</h3>
-          <p class="text-xs text-slate-400 mt-1">[ Avionics & Mission Lead Placeholder ]</p>
-          <div class="mt-4 pt-4 border-t border-slate-800/80 flex items-center justify-center space-x-4 text-slate-400">
-            <a href="#" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" class="hover:text-emerald-400 transition-colors"><i class="fa-brands fa-linkedin text-base"></i></a>
-            <a href="mailto:cansat@ieee.org" aria-label="Email" class="hover:text-emerald-400 transition-colors"><i class="fa-solid fa-envelope text-base"></i></a>
+          <h3 class="text-lg font-bold text-ieee-800">Member 5</h3>
+          <span class="inline-block px-3 py-1 rounded-full bg-aqua-light text-aqua font-mono text-[11px] font-semibold mt-2">CANSAT PROJECT MANAGER</span>
+          <div class="mt-4 pt-4 border-t border-ieee-100 flex items-center justify-center space-x-4 text-slate-400">
+            <!-- TODO: Add LinkedIn URL -->
+            <a href="#" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" class="hover:text-aqua transition-colors"><i class="fa-brands fa-linkedin text-base"></i></a>
           </div>
         </div>
 
-        <!-- Committee Member 6: Webmaster & Media Lead -->
+        <!-- Member 6: Webmaster & Media -->
         <div class="hud-card rounded-2xl p-6 text-center">
-          <div class="w-24 h-24 mx-auto rounded-full bg-space-800 border-2 border-dashed border-sky-400/50 flex flex-col items-center justify-center text-sky-400 mb-4 overflow-hidden">
-            <!-- TODO: Replace with Webmaster / Media Lead photo -->
+          <div class="w-24 h-24 mx-auto rounded-full bg-ieee-50 border-2 border-dashed border-ieee-400 flex flex-col items-center justify-center text-ieee-600 mb-4 overflow-hidden">
             <i class="fa-solid fa-code text-2xl"></i>
             <span class="font-mono text-[9px] mt-1">[ PHOTO ]</span>
           </div>
-          <span class="inline-block px-3 py-1 rounded-full bg-sky-500/15 text-sky-300 font-mono text-[11px] font-semibold mb-2">
-            WEBMASTER & MEDIA
-          </span>
-          <h3 class="text-lg font-bold text-white">[ Webmaster Full Name ]</h3>
-          <p class="text-xs text-slate-400 mt-1">[ Digital & Communications Lead ]</p>
-          <div class="mt-4 pt-4 border-t border-slate-800/80 flex items-center justify-center space-x-4 text-slate-400">
-            <a href="#" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" class="hover:text-sky-400 transition-colors"><i class="fa-brands fa-linkedin text-base"></i></a>
-            <a href="mailto:webmaster@ieee.org" aria-label="Email" class="hover:text-sky-400 transition-colors"><i class="fa-solid fa-envelope text-base"></i></a>
+          <h3 class="text-lg font-bold text-ieee-800">Member 6</h3>
+          <span class="inline-block px-3 py-1 rounded-full bg-ieee-100 text-ieee-700 font-mono text-[11px] font-semibold mt-2">WEBMASTER & MEDIA</span>
+          <div class="mt-4 pt-4 border-t border-ieee-100 flex items-center justify-center space-x-4 text-slate-400">
+            <!-- TODO: Add LinkedIn URL -->
+            <a href="#" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" class="hover:text-ieee-600 transition-colors"><i class="fa-brands fa-linkedin text-base"></i></a>
           </div>
         </div>
 
@@ -696,176 +567,131 @@
     </div>
   </section>
 
-  <!-- =====================================================================
-       7. ANNOUNCEMENTS & NEWS SECTION (#announcements)
-  ====================================================================== -->
-  <section id="announcements" class="py-20 sm:py-28 relative radar-grid-bg border-b border-slate-800/80">
+  <!-- 8. ANNOUNCEMENTS -->
+  <section id="announcements" class="py-20 sm:py-28 relative bg-white border-b border-ieee-100">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <!-- Section Header -->
       <div class="max-w-3xl mb-14">
-        <div class="section-eyebrow mb-2.5">
-          04 · Announcements & News
-        </div>
-        <h2 class="font-display text-3xl sm:text-4xl font-bold text-white tracking-tight">
-          Mission Dispatches & Team Recruitment
-        </h2>
+        <div class="section-eyebrow mb-2.5">05 · Announcements & News</div>
+        <h2 class="font-display text-3xl sm:text-4xl font-bold text-ieee-800 tracking-tight">Mission Dispatches & Team Recruitment</h2>
       </div>
 
-      <!-- Featured CanSat Mission Card (Cleaned up without subsystem blocks) -->
-      <div class="hud-card rounded-3xl p-6 sm:p-10 lg:p-12 border-emerald-500/30 bg-gradient-to-br from-space-900 via-space-950 to-emerald-950/20">
+      <div class="hud-card rounded-3xl p-6 sm:p-10 lg:p-12 border-ieee-200 bg-gradient-to-br from-ieee-50 via-white to-aqua-light/60">
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
-
-          <!-- Left Info Column -->
           <div class="lg:col-span-7 space-y-5">
-            <div class="inline-flex items-center space-x-2.5 px-3.5 py-1.5 rounded-full bg-emerald-500/15 border border-emerald-400/35 text-emerald-300 font-mono text-xs font-semibold">
-              <span class="w-2 h-2 rounded-full bg-emerald-400 beacon-dot"></span>
+            <div class="inline-flex items-center space-x-2.5 px-3.5 py-1.5 rounded-full bg-white border border-aqua/40 text-aqua font-mono text-xs font-semibold">
+              <span class="w-2 h-2 rounded-full bg-aqua beacon-dot"></span>
               <span>ACTIVE MISSION // INTERNATIONAL AESS CANSAT</span>
             </div>
 
-            <h3 class="text-2xl sm:text-3xl font-extrabold text-white leading-tight">
+            <h3 class="text-2xl sm:text-3xl font-extrabold text-ieee-800 leading-tight">
               Preparing Our Team for the International AESS CanSat Competition
             </h3>
 
-            <!-- TODO: Customize CanSat mission description, timeline, and registration info -->
-            <p class="text-slate-300 text-sm sm:text-base leading-relaxed">
-              The IEEE AESS ENP Student Branch Chapter is assembling and training a multidisciplinary student engineering team to represent our chapter at the prestigious <strong class="text-white">International AESS CanSat Competition</strong>.
+            <p class="text-slate-600 text-sm sm:text-base leading-relaxed">
+              The IEEE AESS ENP Student Branch Chapter is assembling and training a multidisciplinary student engineering team to represent our chapter at the prestigious <strong class="text-ieee-800">International AESS CanSat Competition</strong>.
             </p>
-            <p class="text-slate-400 text-sm leading-relaxed">
+            <p class="text-slate-500 text-sm leading-relaxed">
               Selected members will design, build, test, and launch a miniature satellite payload integrated inside a soda-can form factor—covering mechanical recovery systems, flight telemetry, live ground-station tracking, and mission science payload execution.
             </p>
 
-            <!-- CTA Button -->
             <div class="pt-3 flex flex-wrap items-center gap-4">
-              <!-- TODO: Replace # with your Google Form / Application Portal link -->
+              <!-- TODO: Replace # with your Google Form / application link -->
               <a href="#" target="_blank" rel="noopener noreferrer"
-                 class="inline-flex items-center space-x-2.5 px-6 py-3 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-space-950 font-bold text-sm shadow-lg shadow-emerald-500/25 transition-all">
+                 class="inline-flex items-center space-x-2.5 px-6 py-3 rounded-xl bg-ieee-600 hover:bg-ieee-700 text-white font-bold text-sm shadow-lg shadow-ieee-600/25 transition-all">
                 <i class="fa-solid fa-rocket"></i>
                 <span>Apply to Join CanSat Team</span>
               </a>
-              <span class="font-mono text-xs text-slate-400">
+              <span class="font-mono text-xs text-slate-500">
                 <!-- TODO: Insert application deadline -->
-                Deadline: [ Insert Date ]
+                Deadline: TO BE RELEASED
               </span>
             </div>
           </div>
 
-          <!-- Right Visual Placeholder -->
           <div class="lg:col-span-5">
-            <!-- TODO: Replace with CanSat prototype render or team workshop photo -->
-            <div class="h-64 sm:h-72 rounded-2xl bg-space-900/90 border border-dashed border-emerald-400/40 flex flex-col items-center justify-center text-center p-6">
-              <div class="w-16 h-16 rounded-2xl bg-emerald-500/15 border border-emerald-400/30 flex items-center justify-center text-emerald-400 mb-4">
-                <i class="fa-solid fa-satellite text-3xl"></i>
-              </div>
-              <span class="font-mono text-xs text-emerald-400 uppercase mb-1">[ CANSAT MISSION VISUAL ]</span>
-              <p class="text-sm font-semibold text-white">CanSat Payload & Telemetry Architecture</p>
-              <p class="text-xs text-slate-400 mt-2 max-w-xs">
-                Insert your CanSat CAD render, team photo, or mission patch image here.
-              </p>
+            <!-- TODO: Replace with CanSat render or team photo -->
+            <div class="h-64 sm:h-72 rounded-2xl bg-white border border-dashed border-ieee-300 flex flex-col items-center justify-center text-center p-6">
+                <img
+                    src="image"
+                    alt="NASA Artemis Conference"
+                    class="w-full h-full object-cover"
+                    />
+              
             </div>
           </div>
-
         </div>
       </div>
     </div>
   </section>
 
-  <!-- =====================================================================
-       8. DEDICATED IEEE AESS MEMBERSHIP SECTION (INTERACTIVE SLICED CIRCLE)
-  ====================================================================== -->
-  <section id="membership" class="py-20 sm:py-28 relative border-b border-slate-800/80">
+  <!-- 9. MEMBERSHIP -->
+  <section id="membership" class="py-20 sm:py-28 relative radar-grid-bg bg-ieee-50/60 border-b border-ieee-100">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <!-- Section Header -->
       <div class="max-w-3xl mb-14">
-        <div class="section-eyebrow mb-2.5">
-          05 · IEEE AESS Membership
-        </div>
-        <h2 class="font-display text-3xl sm:text-4xl font-bold text-white tracking-tight">
+        <div class="section-eyebrow mb-2.5">06 · IEEE AESS Membership</div>
+        <h2 class="font-display text-3xl sm:text-4xl font-bold text-ieee-800 tracking-tight">
           Why Join the IEEE Aerospace & Electronic Systems Society?
         </h2>
-        <p class="mt-3 text-slate-400 text-sm sm:text-base">
+        <p class="mt-3 text-slate-500 text-sm sm:text-base">
           Hover over each slice of the radar wheel to explore the benefits of joining the world's premier aerospace and electronic systems community.
         </p>
       </div>
 
-      <div class="hud-card rounded-3xl p-6 sm:p-10 lg:p-12 border-sky-400/30 bg-gradient-to-br from-space-900 via-space-950 to-sky-950/30">
+      <div class="hud-card rounded-3xl p-6 sm:p-10 lg:p-12 border-ieee-200 bg-white">
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
 
-          <!-- Left Column: Membership Overview & CTA -->
           <div class="lg:col-span-5 space-y-5">
-            <div class="inline-flex items-center space-x-2 px-3.5 py-1.5 rounded-full bg-sky-500/15 border border-sky-400/30 text-sky-300 font-mono text-xs font-semibold">
+            <div class="inline-flex items-center space-x-2 px-3.5 py-1.5 rounded-full bg-ieee-50 border border-ieee-200 text-ieee-600 font-mono text-xs font-semibold">
               <i class="fa-solid fa-id-card"></i>
               <span>GLOBAL TECHNICAL COMMUNITY</span>
             </div>
-
-            <h3 class="text-2xl sm:text-3xl font-bold text-white leading-tight">
-              Accelerate Your Aerospace & Engineering Journey
-            </h3>
-
-            <p class="text-slate-300 text-sm sm:text-base leading-relaxed">
-              Whether you are an undergraduate student taking your first steps in aerospace systems or a researcher working on radar and satellite technology, an <strong class="text-white">IEEE AESS Membership</strong> unlocks world-class publications, global networking, and substantial student discounts.
+            <h3 class="text-2xl sm:text-3xl font-bold text-ieee-800 leading-tight">Accelerate Your Aerospace & Engineering Journey</h3>
+            <p class="text-slate-600 text-sm sm:text-base leading-relaxed">
+              Whether you are an undergraduate student taking your first steps in aerospace systems or a researcher working on radar and satellite technology, an <strong class="text-ieee-800">IEEE AESS Membership</strong> unlocks world-class publications, global networking, and substantial student discounts.
             </p>
-
             <div class="pt-3 flex flex-col sm:flex-row items-stretch sm:items-center gap-4">
-              <a href="https://www.ieee.org/membership-catalog/productdetail/showProductDetailPage.html?product=MEMAES010"
-                 target="_blank" rel="noopener noreferrer"
-                 class="inline-flex items-center justify-center space-x-2.5 px-6 py-3.5 rounded-xl bg-gradient-to-r from-sky-500 to-blue-600 hover:from-sky-400 hover:to-blue-500 text-white font-bold text-sm shadow-lg shadow-sky-500/30 transition-all">
+              <a href="https://www.ieee.org/membership/join/index.html" target="_blank" rel="noopener noreferrer"
+                 class="inline-flex items-center justify-center space-x-2.5 px-6 py-3.5 rounded-xl bg-ieee-600 hover:bg-ieee-700 text-white font-bold text-sm shadow-lg shadow-ieee-600/30 transition-all">
                 <span>Join IEEE AESS</span>
                 <i class="fa-solid fa-arrow-up-right-from-square text-xs"></i>
               </a>
-              <a href="https://ieee-aess.org/membership"
-                 target="_blank" rel="noopener noreferrer"
-                 class="inline-flex items-center justify-center space-x-2 px-6 py-3.5 rounded-xl bg-space-900 hover:bg-space-800 text-slate-200 border border-slate-700 hover:border-sky-400/50 font-semibold text-sm transition-all">
-                <span>Membership Tiers</span>
-              </a>
+
             </div>
           </div>
 
-          <!-- Right Column: Interactive Sliced Circle Radar Wheel -->
           <div class="lg:col-span-7 flex flex-col items-center">
             <div class="relative w-[300px] h-[300px] sm:w-[340px] sm:h-[340px] flex items-center justify-center">
-              <svg class="w-full h-full overflow-visible drop-shadow-[0_0_24px_rgba(14,165,233,0.18)]" viewBox="0 0 340 340">
-                <!-- Slice 1: Top-Right (Publications) -->
+              <svg class="w-full h-full overflow-visible drop-shadow-[0_6px_18px_rgba(0,98,155,0.15)]" viewBox="0 0 340 340">
                 <path class="wheel-slice active" data-index="0" d="M 170 170 L 170 12 A 158 158 0 0 1 328 170 Z" />
                 <text class="wheel-icon" x="235" y="96">📚</text>
                 <text class="wheel-label" x="235" y="116">Publications</text>
 
-                <!-- Slice 2: Bottom-Right (Global Conferences) -->
                 <path class="wheel-slice" data-index="1" d="M 170 170 L 328 170 A 158 158 0 0 1 170 328 Z" />
                 <text class="wheel-icon" x="235" y="232">🌍</text>
                 <text class="wheel-label" x="235" y="252">Conferences</text>
 
-                <!-- Slice 3: Bottom-Left (Student Grants & Contests) -->
                 <path class="wheel-slice" data-index="2" d="M 170 170 L 170 328 A 158 158 0 0 1 12 170 Z" />
                 <text class="wheel-icon" x="105" y="232">🎓</text>
                 <text class="wheel-label" x="105" y="252">Student Grants</text>
 
-                <!-- Slice 4: Top-Left (Global Networking) -->
                 <path class="wheel-slice" data-index="3" d="M 170 170 L 12 170 A 158 158 0 0 1 170 12 Z" />
                 <text class="wheel-icon" x="105" y="96">🤝</text>
                 <text class="wheel-label" x="105" y="116">Networking</text>
               </svg>
 
-              <!-- Center Radar Core Readout -->
-              <div class="absolute w-[154px] h-[154px] sm:w-[174px] sm:h-[174px] rounded-full bg-gradient-to-b from-space-850 to-space-950 border-2 border-sky-400 shadow-[0_0_28px_rgba(56,189,248,0.28)] flex flex-col items-center justify-center text-center p-4 pointer-events-none">
-                <span id="hubTag" class="font-mono text-[10px] text-sky-400 uppercase tracking-wider mb-1">SECTOR 01 / 04</span>
-                <div id="hubTitle" class="font-display text-xs sm:text-sm font-bold text-white leading-snug">
-                  Publications & Digital Library
-                </div>
+              <div class="absolute w-[154px] h-[154px] sm:w-[174px] sm:h-[174px] rounded-full bg-white border-2 border-ieee-600 shadow-[0_0_24px_rgba(0,98,155,0.18)] flex flex-col items-center justify-center text-center p-4 pointer-events-none">
+                <span id="hubTag" class="font-mono text-[10px] text-ieee-600 uppercase tracking-wider mb-1">SECTOR 01 / 04</span>
+                <div id="hubTitle" class="font-display text-xs sm:text-sm font-bold text-ieee-800 leading-snug">Publications & Digital Library</div>
               </div>
             </div>
 
-            <!-- Dynamic Explanation Box -->
-            <div class="mt-6 w-full rounded-2xl bg-space-950/85 border border-sky-400/35 p-5 transition-all">
-              <h4 id="detailTitle" class="font-display text-base font-bold text-sky-400 mb-1.5">
-                Publications & Digital Resources
-              </h4>
-              <p id="detailDesc" class="text-xs sm:text-sm text-slate-300 leading-relaxed">
+            <div class="mt-6 w-full rounded-2xl bg-ieee-50 border border-ieee-200 p-5 transition-all">
+              <h4 id="detailTitle" class="font-display text-base font-bold text-ieee-600 mb-1.5">Publications & Digital Resources</h4>
+              <p id="detailDesc" class="text-xs sm:text-sm text-slate-600 leading-relaxed">
                 Full digital access to <em>IEEE Aerospace and Electronic Systems Magazine</em>, <em>IEEE Transactions on Aerospace and Electronic Systems (TAES)</em>, and exclusive educational tutorials.
               </p>
             </div>
-            <span class="mt-2.5 font-mono text-[11px] text-slate-500">
-              Hover or tap any sector above to inspect benefit details
-            </span>
+            <span class="mt-2.5 font-mono text-[11px] text-slate-400">Hover or tap any sector above to inspect benefit details</span>
           </div>
 
         </div>
@@ -873,179 +699,97 @@
     </div>
   </section>
 
-  <!-- =====================================================================
-       9. RESOURCES, SOCIAL LINKS & FOOTER (#resources)
-  ====================================================================== -->
-  <footer id="resources" class="bg-[#02050c] pt-16 pb-10 text-slate-400">
+  <!-- 10. FOOTER -->
+  <footer id="resources" class="bg-ieee-800 pt-16 pb-10 text-ieee-200">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10 pb-12 border-b border-white/15">
 
-      <!-- Top Footer Grid: 3 Columns (Our Websites removed) -->
-      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10 pb-12 border-b border-slate-800/80">
-
-        <!-- Column 1: Chapter Identity & Social Placeholders (5 cols) -->
         <div class="lg:col-span-5 space-y-4">
           <div class="flex items-center space-x-3.5">
-            <div class="px-2.5 py-1.5 rounded-xl bg-white/95 border border-sky-400/30 flex items-center justify-center shrink-0">
-              <img
-                src="aess_logo_2011_no-text_COLOR_300dpi_registered.png"
-                alt="IEEE AESS Official Logo"
-                class="h-8 w-auto object-contain"
-                onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
-              />
-              <span class="hidden items-center font-display font-extrabold text-ieee-blue text-sm tracking-tight">AESS</span>
+            <div class="px-2.5 py-1.5 rounded-xl bg-white flex items-center justify-center shrink-0">
+              <img src="aess_logo_2011_no-text_COLOR_300dpi_registered.png" alt="IEEE AESS Official Logo" class="h-8 w-auto object-contain"
+                   onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
+              <span class="hidden items-center font-display font-extrabold text-ieee-600 text-sm tracking-tight">AESS</span>
             </div>
             <div class="flex flex-col leading-tight">
               <span class="font-display font-bold text-white text-base">IEEE AESS</span>
-              <span class="text-xs font-medium text-sky-300/90 mt-0.5">ENP Student Branch Chapter</span>
+              <span class="text-xs font-medium text-ieee-200 mt-0.5">ENP Student Branch Chapter</span>
             </div>
           </div>
 
-          <p class="text-sm text-slate-400 leading-relaxed max-w-md">
+          <p class="text-sm text-ieee-200/90 leading-relaxed max-w-md">
             Dedicated to advancing the theory and practice of aerospace and electronic systems at École Nationale Polytechnique, empowering students and researchers through global technical collaboration.
           </p>
 
-          <!-- Social Media Placeholders -->
-          <!-- TODO: Replace # with your official Instagram, LinkedIn, Facebook, and Email links -->
+          <!-- TODO: Replace # with your official Instagram, LinkedIn, Facebook links and chapter email -->
           <div class="pt-2">
-            <span class="block font-mono text-[11px] uppercase tracking-wider text-slate-500 mb-3">Follow Our Chapter</span>
+            <span class="block font-mono text-[11px] uppercase tracking-wider text-ieee-300 mb-3">Follow Our Chapter</span>
             <div class="flex items-center space-x-3">
               <a href="#" target="_blank" rel="noopener noreferrer" aria-label="Instagram" title="Add Instagram Link"
-                 class="w-10 h-10 rounded-xl bg-slate-900 border border-slate-800 hover:border-sky-400/50 hover:text-sky-400 flex items-center justify-center transition-all">
-                <i class="fa-brands fa-instagram text-base"></i>
-              </a>
+                 class="w-10 h-10 rounded-xl bg-white/10 border border-white/15 hover:bg-white hover:text-ieee-600 flex items-center justify-center transition-all"><i class="fa-brands fa-instagram text-base"></i></a>
               <a href="#" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" title="Add LinkedIn Link"
-                 class="w-10 h-10 rounded-xl bg-slate-900 border border-slate-800 hover:border-sky-400/50 hover:text-sky-400 flex items-center justify-center transition-all">
-                <i class="fa-brands fa-linkedin-in text-base"></i>
-              </a>
+                 class="w-10 h-10 rounded-xl bg-white/10 border border-white/15 hover:bg-white hover:text-ieee-600 flex items-center justify-center transition-all"><i class="fa-brands fa-linkedin-in text-base"></i></a>
               <a href="#" target="_blank" rel="noopener noreferrer" aria-label="Facebook" title="Add Facebook Link"
-                 class="w-10 h-10 rounded-xl bg-slate-900 border border-slate-800 hover:border-sky-400/50 hover:text-sky-400 flex items-center justify-center transition-all">
-                <i class="fa-brands fa-facebook-f text-base"></i>
-              </a>
-              <a href="mailto:aess-enp@ieee.org" aria-label="Email" title="Chapter Email"
-                 class="w-10 h-10 rounded-xl bg-slate-900 border border-slate-800 hover:border-sky-400/50 hover:text-sky-400 flex items-center justify-center transition-all">
-                <i class="fa-solid fa-envelope text-base"></i>
-              </a>
+                 class="w-10 h-10 rounded-xl bg-white/10 border border-white/15 hover:bg-white hover:text-ieee-600 flex items-center justify-center transition-all"><i class="fa-brands fa-facebook-f text-base"></i></a>
+              <a href="#" aria-label="Email" title="Add chapter email (mailto:...)"
+                 class="w-10 h-10 rounded-xl bg-white/10 border border-white/15 hover:bg-white hover:text-ieee-600 flex items-center justify-center transition-all"><i class="fa-solid fa-envelope text-base"></i></a>
             </div>
           </div>
         </div>
 
-        <!-- Column 2: Quick Navigation (3 cols) -->
         <div class="lg:col-span-3 space-y-3">
           <h3 class="text-sm font-bold text-white uppercase tracking-wider">Quick Links</h3>
           <ul class="space-y-2.5 text-sm">
-            <li><a href="#top" class="hover:text-sky-400 transition-colors">Home</a></li>
-            <li><a href="#about" class="hover:text-sky-400 transition-colors">Society Introduction</a></li>
-            <li><a href="#activities" class="hover:text-sky-400 transition-colors">Conferences & Synapseon</a></li>
-            <li><a href="#committee" class="hover:text-sky-400 transition-colors">Executive Committee</a></li>
-            <li><a href="#announcements" class="hover:text-sky-400 transition-colors">CanSat & News</a></li>
-            <li><a href="#membership" class="hover:text-sky-400 transition-colors">IEEE AESS Membership</a></li>
+            <li><a href="#top" class="hover:text-white transition-colors">Home</a></li>
+            <li><a href="#about" class="hover:text-white transition-colors">Society Introduction</a></li>
+            <li><a href="#activities" class="hover:text-white transition-colors">Conferences & Synapseon</a></li>
+            <li><a href="#workshops" class="hover:text-white transition-colors">Online Workshops</a></li>
+            <li><a href="#committee" class="hover:text-white transition-colors">Executive Committee</a></li>
+            <li><a href="#announcements" class="hover:text-white transition-colors">CanSat & News</a></li>
+            <li><a href="#membership" class="hover:text-white transition-colors">IEEE AESS Membership</a></li>
           </ul>
         </div>
 
-        <!-- Column 3: Official IEEE & AESS Resources (4 cols) -->
         <div class="lg:col-span-4 space-y-3">
           <h3 class="text-sm font-bold text-white uppercase tracking-wider">IEEE & AESS Resources</h3>
           <ul class="space-y-2.5 text-sm">
-            <li>
-              <a href="https://www.ieee.org/" target="_blank" rel="noopener noreferrer" class="hover:text-sky-400 transition-colors inline-flex items-center space-x-1.5">
-                <span>IEEE.org Official Portal</span>
-                <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i>
-              </a>
-            </li>
-            <li>
-              <a href="https://ieee-aess.org/" target="_blank" rel="noopener noreferrer" class="hover:text-sky-400 transition-colors inline-flex items-center space-x-1.5">
-                <span>IEEE AESS Global Society</span>
-                <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i>
-              </a>
-            </li>
-            <li>
-              <a href="https://ieeexplore.ieee.org/" target="_blank" rel="noopener noreferrer" class="hover:text-sky-400 transition-colors inline-flex items-center space-x-1.5">
-                <span>IEEE Xplore Digital Library</span>
-                <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i>
-              </a>
-            </li>
-            <li>
-              <a href="https://standards.ieee.org/" target="_blank" rel="noopener noreferrer" class="hover:text-sky-400 transition-colors inline-flex items-center space-x-1.5">
-                <span>IEEE Standards Association</span>
-                <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i>
-              </a>
-            </li>
-            <li>
-              <a href="https://spectrum.ieee.org/" target="_blank" rel="noopener noreferrer" class="hover:text-sky-400 transition-colors inline-flex items-center space-x-1.5">
-                <span>IEEE Spectrum Magazine</span>
-                <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i>
-              </a>
-            </li>
-            <li>
-              <a href="https://www.ieeer8.org/" target="_blank" rel="noopener noreferrer" class="hover:text-sky-400 transition-colors inline-flex items-center space-x-1.5">
-                <span>IEEE Region 8</span>
-                <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i>
-              </a>
-            </li>
+            <li><a href="https://www.ieee.org/" target="_blank" rel="noopener noreferrer" class="hover:text-white transition-colors inline-flex items-center space-x-1.5"><span>IEEE.org Official Portal</span><i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i></a></li>
+            <li><a href="https://ieee-aess.org/" target="_blank" rel="noopener noreferrer" class="hover:text-white transition-colors inline-flex items-center space-x-1.5"><span>IEEE AESS Global Society</span><i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i></a></li>
+            <li><a href="https://ieeexplore.ieee.org/" target="_blank" rel="noopener noreferrer" class="hover:text-white transition-colors inline-flex items-center space-x-1.5"><span>IEEE Xplore Digital Library</span><i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i></a></li>
+            <li><a href="https://standards.ieee.org/" target="_blank" rel="noopener noreferrer" class="hover:text-white transition-colors inline-flex items-center space-x-1.5"><span>IEEE Standards Association</span><i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i></a></li>
+            <li><a href="https://spectrum.ieee.org/" target="_blank" rel="noopener noreferrer" class="hover:text-white transition-colors inline-flex items-center space-x-1.5"><span>IEEE Spectrum Magazine</span><i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i></a></li>
+            <li><a href="https://ieeer8.org/" target="_blank" rel="noopener noreferrer" class="hover:text-white transition-colors inline-flex items-center space-x-1.5"><span>IEEE Region 8</span><i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i></a></li>
           </ul>
         </div>
 
       </div>
 
-      <!-- Bottom Copyright Bar -->
-      <div class="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500">
+      <div class="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-ieee-300">
         <p>© 2026 IEEE AESS ENP Student Branch Chapter. All rights reserved.</p>
-        <p class="font-mono text-[11px] text-slate-500">
-          IEEE Region 8 • Advancing Technology for Humanity
-        </p>
+        <p class="font-mono text-[11px] text-ieee-300">IEEE Region 8 • Advancing Technology for Humanity</p>
       </div>
     </div>
   </footer>
 
-  <!-- =====================================================================
-       10. INTERACTIVE JAVASCRIPT (RADAR SWEEP, MEMBERSHIP WHEEL & MOBILE NAV)
-  ====================================================================== -->
   <script>
-    // -----------------------------------------------------------------------
-    // A. Mobile Menu Toggle
-    // -----------------------------------------------------------------------
+    // A. Mobile menu
     const mobileMenuBtn = document.getElementById('mobile-menu-btn');
     const mobileMenu = document.getElementById('mobile-menu');
-    const mobileNavLinks = document.querySelectorAll('.mobile-nav-link');
-
-    mobileMenuBtn.addEventListener('click', () => {
-      mobileMenu.classList.toggle('hidden');
+    mobileMenuBtn.addEventListener('click', () => mobileMenu.classList.toggle('hidden'));
+    document.querySelectorAll('.mobile-nav-link').forEach(link => {
+      link.addEventListener('click', () => mobileMenu.classList.add('hidden'));
     });
 
-    mobileNavLinks.forEach(link => {
-      link.addEventListener('click', () => {
-        mobileMenu.classList.add('hidden');
-      });
-    });
-
-    // -----------------------------------------------------------------------
-    // B. Interactive Sliced Membership Circle Wheel
-    // -----------------------------------------------------------------------
+    // B. Membership wheel
     const benefitSectors = [
-      {
-        tag: 'SECTOR 01 / 04',
-        hubTitle: 'Publications & Digital Library',
-        title: 'Publications & Digital Resources',
-        desc: 'Full digital access to IEEE Aerospace and Electronic Systems Magazine, IEEE Transactions on Aerospace and Electronic Systems (TAES), and exclusive educational tutorials.'
-      },
-      {
-        tag: 'SECTOR 02 / 04',
-        hubTitle: 'Conferences & Lecturers',
-        title: 'Global Conferences & Distinguished Lecturers',
-        desc: 'Discounted registration at flagship IEEE AESS conferences worldwide and direct access to Distinguished Lecturer talks and technical panels.'
-      },
-      {
-        tag: 'SECTOR 03 / 04',
-        hubTitle: 'Student Grants & Contests',
-        title: 'Student Discounts, Grants & Competitions',
-        desc: 'Heavily discounted student membership rates, eligibility for international AESS student competitions (such as CanSat), scholarships, and travel grants.'
-      },
-      {
-        tag: 'SECTOR 04 / 04',
-        hubTitle: 'Global Aerospace Network',
-        title: 'Technical Panels & Career Networking',
-        desc: 'Connect directly with aerospace industry leaders, space agencies, and researchers across IEEE Region 8 (Europe, Middle East, and Africa).'
-      }
+      { tag: 'SECTOR 01 / 04', hubTitle: 'Publications & Digital Library', title: 'Publications & Digital Resources',
+        desc: 'Full digital access to IEEE Aerospace and Electronic Systems Magazine, IEEE Transactions on Aerospace and Electronic Systems (TAES), and exclusive educational tutorials.' },
+      { tag: 'SECTOR 02 / 04', hubTitle: 'Conferences & Lecturers', title: 'Global Conferences & Distinguished Lecturers',
+        desc: 'Discounted registration at flagship IEEE AESS conferences worldwide and direct access to Distinguished Lecturer talks and technical panels.' },
+      { tag: 'SECTOR 03 / 04', hubTitle: 'Student Grants & Contests', title: 'Student Discounts, Grants & Competitions',
+        desc: 'Heavily discounted student membership rates, eligibility for international AESS student competitions (such as CanSat), scholarships, and travel grants.' },
+      { tag: 'SECTOR 04 / 04', hubTitle: 'Global Aerospace Network', title: 'Technical Panels & Career Networking',
+        desc: 'Connect directly with aerospace industry leaders, space agencies, and researchers across IEEE Region 8 (Europe, Middle East, and Africa).' }
     ];
 
     const slices = document.querySelectorAll('.wheel-slice');
@@ -1070,9 +814,7 @@
       slice.addEventListener('click', () => activateSector(idx));
     });
 
-    // -----------------------------------------------------------------------
-    // C. Live HTML5 Canvas Radar Sweep & Target Blip Simulation
-    // -----------------------------------------------------------------------
+    // C. Radar canvas (blue-on-white version)
     const canvas = document.getElementById('radarCanvas');
     const ctx = canvas.getContext('2d');
     const azimuthReadout = document.getElementById('radarSweepReadout');
@@ -1080,7 +822,6 @@
     let width, height, centerX, centerY, maxRadius;
     let sweepAngle = 0;
 
-    // Simulated radar targets (blips) at normalized polar coordinates
     const targets = [
       { rFactor: 0.34, angle: 0.75, label: 'SAT-01', intensity: 0 },
       { rFactor: 0.58, angle: 2.15, label: 'RDR-ML', intensity: 0 },
@@ -1096,7 +837,6 @@
       canvas.width = width * dpr;
       canvas.height = height * dpr;
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-
       centerX = width / 2;
       centerY = height * 0.48;
       maxRadius = Math.min(width, height) * 0.46;
@@ -1108,109 +848,81 @@
     function drawRadar() {
       ctx.clearRect(0, 0, width, height);
 
-      // 1. Draw Concentric Range Rings
       const ringCount = 4;
       for (let i = 1; i <= ringCount; i++) {
-        const radius = (maxRadius / ringCount) * i;
         ctx.beginPath();
-        ctx.arc(centerX, centerY, radius, 0, Math.PI * 2);
-        ctx.strokeStyle = i === ringCount
-          ? 'rgba(56, 189, 248, 0.22)'
-          : 'rgba(56, 189, 248, 0.11)';
+        ctx.arc(centerX, centerY, (maxRadius / ringCount) * i, 0, Math.PI * 2);
+        ctx.strokeStyle = i === ringCount ? 'rgba(0, 98, 155, 0.30)' : 'rgba(0, 98, 155, 0.15)';
         ctx.lineWidth = 1;
         ctx.stroke();
       }
 
-      // 2. Draw Azimuth Crosshairs (every 30 degrees)
       for (let deg = 0; deg < 360; deg += 30) {
         const rad = (deg * Math.PI) / 180;
         ctx.beginPath();
         ctx.moveTo(centerX, centerY);
-        ctx.lineTo(
-          centerX + Math.cos(rad) * maxRadius,
-          centerY + Math.sin(rad) * maxRadius
-        );
-        ctx.strokeStyle = deg % 90 === 0
-          ? 'rgba(56, 189, 248, 0.16)'
-          : 'rgba(56, 189, 248, 0.06)';
+        ctx.lineTo(centerX + Math.cos(rad) * maxRadius, centerY + Math.sin(rad) * maxRadius);
+        ctx.strokeStyle = deg % 90 === 0 ? 'rgba(0, 98, 155, 0.24)' : 'rgba(0, 98, 155, 0.10)';
         ctx.lineWidth = 1;
         ctx.stroke();
       }
 
-      // 3. Draw Rotating Radar Sweep Cone (Phosphor Persistence Trail)
-      const trailArc = 0.65; // radians (~37 deg)
+      const trailArc = 0.65;
       const steps = 28;
       for (let i = 0; i < steps; i++) {
         const startA = sweepAngle - (trailArc * (i + 1)) / steps;
         const endA = sweepAngle - (trailArc * i) / steps;
-        const alpha = (1 - i / steps) * 0.22;
-
+        const alpha = (1 - i / steps) * 0.20;
         ctx.beginPath();
         ctx.moveTo(centerX, centerY);
         ctx.arc(centerX, centerY, maxRadius, startA, endA);
         ctx.closePath();
-        ctx.fillStyle = `rgba(14, 165, 233, ${alpha})`;
+        ctx.fillStyle = `rgba(0, 98, 155, ${alpha})`;
         ctx.fill();
       }
 
-      // Leading Sweep Beam Line
       ctx.beginPath();
       ctx.moveTo(centerX, centerY);
-      ctx.lineTo(
-        centerX + Math.cos(sweepAngle) * maxRadius,
-        centerY + Math.sin(sweepAngle) * maxRadius
-      );
-      ctx.strokeStyle = 'rgba(56, 189, 248, 0.75)';
+      ctx.lineTo(centerX + Math.cos(sweepAngle) * maxRadius, centerY + Math.sin(sweepAngle) * maxRadius);
+      ctx.strokeStyle = 'rgba(0, 98, 155, 0.85)';
       ctx.lineWidth = 2;
       ctx.stroke();
 
-      // 4. Update & Draw Radar Target Blips when Sweep Passes Over
       targets.forEach(target => {
         const tx = centerX + Math.cos(target.angle) * (maxRadius * target.rFactor);
         const ty = centerY + Math.sin(target.angle) * (maxRadius * target.rFactor);
 
-        // Normalize angular difference
         let diff = (sweepAngle - target.angle) % (Math.PI * 2);
         if (diff < 0) diff += Math.PI * 2;
 
-        if (diff < 0.08) {
-          target.intensity = 1.0;
-        } else {
-          target.intensity = Math.max(0, target.intensity - 0.0065);
-        }
+        if (diff < 0.08) target.intensity = 1.0;
+        else target.intensity = Math.max(0, target.intensity - 0.0065);
 
         if (target.intensity > 0.02) {
-          // Outer Glow Ring
           ctx.beginPath();
-          ctx.arc(tx, ty, 8 * target.intensity, 0, Math.PI * 2);
-          ctx.fillStyle = `rgba(16, 185, 129, ${target.intensity * 0.25})`;
+          ctx.arc(tx, ty, 9 * target.intensity, 0, Math.PI * 2);
+          ctx.fillStyle = `rgba(0, 156, 166, ${target.intensity * 0.25})`;
           ctx.fill();
 
-          // Core Blip Dot
           ctx.beginPath();
-          ctx.arc(tx, ty, 3, 0, Math.PI * 2);
-          ctx.fillStyle = `rgba(52, 211, 153, ${target.intensity})`;
+          ctx.arc(tx, ty, 3.5, 0, Math.PI * 2);
+          ctx.fillStyle = `rgba(0, 156, 166, ${target.intensity})`;
           ctx.fill();
 
-          // Telemetry Tag
           ctx.font = '10px "JetBrains Mono", monospace';
-          ctx.fillStyle = `rgba(167, 243, 208, ${target.intensity * 0.85})`;
+          ctx.fillStyle = `rgba(0, 59, 92, ${target.intensity * 0.9})`;
           ctx.fillText(target.label, tx + 8, ty - 6);
         }
       });
 
-      // 5. Center Radar Origin Dot
       ctx.beginPath();
       ctx.arc(centerX, centerY, 4, 0, Math.PI * 2);
-      ctx.fillStyle = '#38bdf8';
+      ctx.fillStyle = '#00629B';
       ctx.fill();
 
-      // Advance Sweep Angle & Update Live Telemetry Readout
       sweepAngle = (sweepAngle + 0.014) % (Math.PI * 2);
       if (azimuthReadout) {
-        const deg = Math.floor((sweepAngle * 180) / Math.PI)
-          .toString()
-          .padStart(3, '0');
+        const deg = Math.floor((sweepAngle * 180) / Math.PI).toString().padStart(3, '0');
         azimuthReadout.textContent = `AZIMUTH: ${deg}°`;
       }
 
@@ -1218,6 +930,39 @@
     }
 
     drawRadar();
+
+    // D. Scroll reveal
+    (function () {
+      const selectors = [
+        'section:not(#top) .max-w-3xl.mb-14',          // section headers
+        '#about .lg\\:col-span-7 > p',
+        '#about .sm\\:grid-cols-2 > div',
+        '#about .lg\\:col-span-5 > .hud-card',
+        '#activities article',
+        '#workshops .hud-card',
+        '#committee .hud-card',
+        '#announcements .hud-card',
+        '#membership .hud-card',
+        'footer .grid > div'
+      ];
+
+      const items = document.querySelectorAll(selectors.join(','));
+
+      const io = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (!entry.isIntersecting) return;
+          entry.target.classList.add('in-view');
+          io.unobserve(entry.target);
+        });
+      }, { threshold: 0.12, rootMargin: '0px 0px -60px 0px' });
+
+      items.forEach(el => {
+        const idx = Array.from(el.parentElement.children).indexOf(el);
+        el.style.setProperty('--reveal-delay', `${(idx % 3) * 120}ms`);
+        el.classList.add('reveal-ready');
+        io.observe(el);
+      });
+    })();
   </script>
 </body>
 </html>
